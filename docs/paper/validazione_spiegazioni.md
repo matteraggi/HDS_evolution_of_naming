@@ -217,6 +217,25 @@ che per i maschi il "chi è più veloce" si inverta a seconda della soglia, ment
 coerente a entrambe le soglie, è precisamente il motivo per cui il risultato femminile è definito
 robusto e quello maschile no.
 
+**Attenzione a non confondere due confronti diversi di pendenze di Sen.** Quelli sopra confrontano
+**USA e Italia a parità di sesso (1999-2024)**. Il paragrafo sull'asimmetria tra i sessi in Risultati
+confronta invece **femmine e maschi negli USA sul lungo periodo (1880-2025)**: lì le pendenze primi-50
+sono praticamente identiche (-0,0022/anno per entrambi i sessi), e la differenza sta nel **livello**,
+non nella velocità: la quota primi-50 femminile è più bassa di quella maschile in **ogni** anno, sia
+negli USA (58,4% contro 70,3% nel 1880; 21,4% contro 25,0% nel 2025) sia in Italia (46,8% contro 53,3%
+nel 2024). Quindi in presentazione la frase giusta è "i nomi femminili sono stabilmente più vari",
+**non** "i nomi femminili si diversificano più in fretta": anzi, negli USA 1999-2024 la quota primi-50
+maschile scende più rapidamente di quella femminile (-0,0064 contro -0,0028/anno). Una versione
+precedente del paper riportava numeri errati in quel paragrafo (53,2%/61,5%, pendenze -0,0048/-0,0041,
+quest'ultima presa per errore dalla pendenza italiana femminile 1999-2024); corretti il 2026-10-14.
+
+**Domanda probabile: "i dati SSA dei primi anni non sono distorti?".** Sì, prima del 1937 l'SSA
+registra solo chi ha poi richiesto un numero da adulto (sopravvissuti, lavoratori coperti; esclusi
+inizialmente lavoratori agricoli e domestici, molti dei quali afroamericani), e fino al 1915 manca
+oltre metà delle nascite rispetto ai dati CDC. Risposta in una frase: "rifacendo il test dal 1937 il
+trend è ancora più netto (τ = -0,95 maschi, -0,78 femmine sulla quota primi-10), e tutti i confronti
+USA-Italia, l'event study e RQ3 usano solo il 1999-2024".
+
 ### Wilcoxon a coppie appaiate (test di livello)
 
 Domanda diversa da Mann-Kendall: non "c'è un trend nel tempo" ma "in un confronto diretto anno per
