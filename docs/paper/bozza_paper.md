@@ -158,7 +158,7 @@ validazione, non solo un aneddoto.
 ### Limiti metodologici principali
 
 In sintesi (si veda `metodologie_dati_DRAFT.md` §6 per il dettaglio completo): (1) la soglia di
-soppressione SSA sottostima leggermente la diversità storica USA**; inoltre il dataset SSA registra
+soppressione SSA sottostima leggermente la diversità storica USA; inoltre il dataset SSA registra
 richieste di Social Security Number, non nascite: per le coorti nate prima del 1937 (anno di avvio
 delle assegnazioni) compaiono solo le persone sopravvissute fino a richiedere un numero da adulte.
 Rispetto alle nascite NCHS/CDC manca oltre la metà dei nati fino al 1915 e ancora il 10-15% intorno
@@ -168,7 +168,7 @@ domestici, categorie in cui era concentrata gran parte della popolazione afroame
 stime pre-1937 vanno quindi lette come indicative; restringendo il test di Mann-Kendall al periodo
 1937-2025 il trend di deconcentrazione resta comunque fortemente significativo, e anzi più netto
 (quota primi-10: τ = −0,95 maschi, −0,78 femmine, p < 10⁻²⁶). Le analisi comparative USA-Italia,
-l'Event Study e RQ3 (1999-2024) non sono interessate dal problema**; (2) la copertura ISTAT variabile
+l'Event Study e RQ3 (1999-2024) non sono interessate dal problema; (2) la copertura ISTAT variabile
 per anno non distorce la quota di concentrazione ma limita l'entropia italiana al 2022-2024; (3) il
 servizio ISTAT usato non è un'API pubblicamente documentata, meno stabile nel tempo di un formato
 ufficiale — i dati grezzi sono comunque conservati in repository per garantire riproducibilità; (4) il
@@ -184,10 +184,10 @@ nome).
 Partiamo dal dato più semplice da enunciare. Negli Stati Uniti, la quota di nascite maschili coperta
 dai primi 10 nomi è passata da circa il 44% nel 1880 a circa l'8% nel 2025 — un crollo di oltre cinque
 volte in 145 anni, monotono e statisticamente solidissimo (Mann-Kendall, p < 0,001 su tutte le 18
-combinazioni testate tra metriche, sessi e finestre temporali)**. Poiché le coorti precedenti al
+combinazioni testate tra metriche, sessi e finestre temporali). Poiché le coorti precedenti al
 1937 sono registrate solo retrospettivamente (si veda il limite (1)), il dato del 1880 va letto come
 indicativo: partendo dal 1937, primo anno di registrazione piena, la quota scende comunque dal 34%
-all'8%**. La Fig. 2 mostra la stessa storia
+all'8%. La Fig. 2 mostra la stessa storia
 raccontata dall'entropia: un minimo relativo negli anni del baby boom, poi una salita quasi
 ininterrotta.
 
@@ -198,7 +198,7 @@ statistica pari a 0 su 26 confronti in tutti e quattro i casi sesso/soglia). Det
 non c'è stato un solo anno, in un quarto di secolo, in cui l'Italia sia stata meno concentrata degli
 USA, indipendentemente da quanti nomi si contano.
 
-L'analisi quantitativa evidenzia inoltre una marcata asimmetria strutturale tra i sessi in entrambi i contesti nazionali: i nomi femminili **risultano stabilmente meno concentrati** rispetto a quelli maschili. Negli Stati Uniti, la quota primi-50 per le femmine scende dal **58,4%** nel 1880 al **21,4%** nel 2025 (pendenza di Sen pari a **$-0,0022$**/anno, $p < 0,001$), mentre per i maschi la quota scende dal **70,3%** al **25,0%** (pendenza di Sen pari a **$-0,0022$**/anno)**: il ritmo di lungo periodo è quindi analogo, ma il livello femminile resta più basso in ogni anno osservato. Lo stesso divario si ritrova in Italia (quota primi-50 nel 1999: 56,4% femmine contro 67,3% maschi; nel 2024: 46,8% contro 53,3%)**. Questa maggiore variabilità femminile riflette una minore pressione tradizionale all'ereditarietà del nome di famiglia (come la trasmissione del nome del padre o del nonno) ed una maggiore permeabilità alle mode culturali emergenti.
+L'analisi quantitativa evidenzia inoltre una marcata asimmetria strutturale tra i sessi in entrambi i contesti nazionali: i nomi femminili risultano stabilmente meno concentrati rispetto a quelli maschili. Negli Stati Uniti, la quota primi-50 per le femmine scende dal 58,4% nel 1880 al 21,4% nel 2025 (pendenza di Sen pari a $-0,0022$/anno, $p < 0,001$), mentre per i maschi la quota scende dal 70,3% al 25,0% (pendenza di Sen pari a $-0,0022$/anno): il ritmo di lungo periodo è quindi analogo, ma il livello femminile resta più basso in ogni anno osservato. Lo stesso divario si ritrova in Italia (quota primi-50 nel 1999: 56,4% femmine contro 67,3% maschi; nel 2024: 46,8% contro 53,3%). Questa maggiore variabilità femminile riflette una minore pressione tradizionale all'ereditarietà del nome di famiglia (come la trasmissione del nome del padre o del nonno) ed una maggiore permeabilità alle mode culturali emergenti.
 
 Quello che cambia, ed è più interessante, è la *velocità* con cui il divario tra i due paesi si muove, dove l'analisi di robustezza sulle soglie di concentrazione (Top-10 vs Top-50 vs Top-100) rivela una sfumatura cruciale.
 Per i nomi femminili il quadro è coerente a entrambe le soglie: l'Italia diversifica significativamente più in fretta degli USA (pendenza di Sen primi-10: −0,0033/anno contro −0,0011/anno degli USA; primi-50: −0,0041/anno contro −0,0028/anno; intervalli **non** sovrapposti in entrambi i casi, serie differenza con trend crescente significativo sia a primi-10 ($p = 1,6 \times 10^{-5}$) sia a primi-50 ($p = 4,8 \times 10^{-3}$)): il divario femminile si sta chiudendo, ed è un risultato robusto rispetto a quale soglia di concentrazione si usa.

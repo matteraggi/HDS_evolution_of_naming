@@ -55,14 +55,23 @@ gradi di libertà ($\alpha = 0{,}05$). Una proprietà algebrica notevole della f
 conteggio grezzo $n$, non dalla popolazione totale. È proprio questa cancellazione a rendere
 l'indice immune all'inflazione di significatività causata da un denominatore enorme.
 
-\textbf{Come interpretiamo l'indice in questa relazione.} Per costruzione, $Z_R(n)$ cresce in
-modo monotono e converge asintoticamente al valore normale standard $1{,}96$ (quantile normale
-al $97{,}5\%$). Lo utilizziamo coerentemente con la descrizione datane dallo stesso autore
-(``a standardized descriptive index of structural distance''), come \emph{indice continuo della
-distanza strutturale} di ciascuna stima dal proprio riferimento asintotico $1{,}96$. Valori di
-$Z_R$ più vicini a $1{,}96$ indicano conteggi la cui stima è strutturalmente più solida (meno
-esposta all'illusione di precisione della scala del database); valori più lontani segnalano
-conteggi la cui apparente robustezza statistica poggia su una base numerica più esigua.
+\textbf{Come interpretiamo l'indice in questa relazione (proprietà asintotica).} Per
+costruzione matematica, utilizzando i quantili esatti della distribuzione $\chi^2$, $Z_R(n)$ è
+una funzione strettamente crescente di $n$ che converge asintoticamente a $1{,}95996\dots$
+\emph{dal basso}, senza mai raggiungere esattamente la soglia $1{,}96$ per alcun conteggio
+finito $n$ (ad esempio: $Z_R(23) = 1{,}756$, $Z_R(463) = 1{,}916$, $Z_R(10^6) = 1{,}9590$,
+$Z_R(10^8) = 1{,}9599$). Questo comportamento è una conseguenza diretta dell'asimmetria della
+distribuzione esatta di Poisson rispetto all'approssimazione normale simmetrica: il limite
+inferiore esatto di Garwood resta sempre più conservativo di quanto necessario affinché
+lo scarto raggiunga l'asintoto normale. Pertanto, un criterio binario ``$Z_R \ge 1{,}96$
+sì/no'' non verrebbe mai soddisfatto da nessun conteggio finito reale. Coerentemente con la
+definizione datane dallo stesso autore (``a standardized descriptive index of structural
+distance''), utilizziamo quindi $Z_R(n)$ come \emph{indice continuo della distanza strutturale}
+di ciascuna stima dal proprio riferimento asintotico $1{,}96$ (calcolato con quantili esatti
+tramite \texttt{scipy.stats.chi2.ppf}). Valori di $Z_R$ più vicini a $1{,}96$ indicano
+conteggi la cui stima è strutturalmente più solida (meno esposta all'illusione di precisione
+della scala del database); valori più lontani segnalano conteggi la cui apparente robustezza
+statistica poggia su una base numerica più esigua.
 
 \section{Applicazione a RQ2: le 17 storie di picco/crollo}
 
@@ -108,19 +117,72 @@ cui stima di partenza è strutturalmente meno solida, coerentemente col fatto ch
 rapporti di crescita più spettacolari (es. Nevaeh $150\times$, Jaslene $100\times$, Karol
 $78\times$) nascono da un conteggio iniziale a singola/doppia cifra, in linea con l'avvertenza
 già presente in tesi sul rischio di survivorship bias per i casi a bassa numerosità. I conteggi
-post-evento
-sono quasi tutti molto più vicini al riferimento ($1{,}84$--$1{,}96$), incluso quando il
-valore assoluto resta piccolo (Chanel $n=63 \to 1{,}838$): l'evento, una volta avvenuto, tende
+post-evento sono quasi tutti molto più vicini al riferimento ($1{,}84$--$1{,}96$), incluso quando
+il valore assoluto resta piccolo (Chanel $n=63 \to 1{,}838$): l'evento, una volta avvenuto, tende
 a essere misurato con una base numerica più solida anche quando è partito da un baseline
 fragile. I quattro casi di flessione (Hillary, Kobe, Alexa, Erica) mostrano valori pre e post
 entrambi ravvicinati al riferimento ($1{,}91$--$1{,}94$), partendo da conteggi già
 nell'ordine delle centinaia/migliaia.
 
+\subsection{Confronto diretto: approccio asintotico di Wald vs. test di Garwood}
+
+Per rendere visibile concretamente la patologia segnalata da Roccetti \cite{roccetti2026}, la
+Tabella \ref{tab:wald_vs_garwood} mette a confronto, su una selezione di casi rappresentativi di
+RQ2 (dalle baseline più esigue ai picchi più grandi), gli intervalli di confidenza al $95\%$ e
+la statistica $Z_{\text{Wald}} = \hat{p}/\text{SE}_{\text{Wald}}$ (testata contro $H_0: p = 0$
+con $\text{SE}_{\text{Wald}} = \sqrt{\hat{p}(1-\hat{p})/N}$) rispetto ai limiti esatti di
+Garwood e all'indice $Z_R$.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Confronto tra approssimazione gaussiana di Wald e metodo esatto di Poisson/Garwood su casi RQ2}
+\label{tab:wald_vs_garwood}
+\begin{tabular}{l l r r c c c c}
+\toprule
+\textbf{caso (fase)} & \textbf{paese} & \textbf{$n$} & \textbf{$N$ totale} & \textbf{IC Wald 95\%} & \textbf{$Z_{\text{Wald}}$ ($p$-value)} & \textbf{IC Garwood 95\%} & \textbf{$Z_R$} \\
+\midrule
+Karol (pre)   & Italia & 2      & 284.311   & $[-0{,}77;\; 4{,}77]$     & $1{,}41$ ($1{,}57\times 10^{-1}$)  & $[0{,}24;\; 7{,}22]$      & $1{,}243$ \\
+Jaslene (pre) & USA    & 6      & 1.901.209 & $[1{,}20;\; 10{,}80]$     & $2{,}45$ ($1{,}43\times 10^{-2}$)  & $[2{,}20;\; 13{,}06]$     & $1{,}551$ \\
+Nakia (pre)   & USA    & 7      & 1.458.209 & $[1{,}81;\; 12{,}19]$     & $2{,}65$ ($8{,}15\times 10^{-3}$)  & $[2{,}81;\; 14{,}42]$     & $1{,}582$ \\
+Nevaeh (pre)  & USA    & 8      & 1.816.036 & $[2{,}46;\; 13{,}54]$     & $2{,}83$ ($4{,}68\times 10^{-3}$)  & $[3{,}45;\; 15{,}76]$     & $1{,}607$ \\
+Elodie (pre)  & Italia & 13     & 227.877   & $[5{,}93;\; 20{,}07]$     & $3{,}61$ ($3{,}11\times 10^{-4}$)  & $[6{,}92;\; 22{,}23]$     & $1{,}686$ \\
+Chanel (post) & Italia & 63     & 269.673   & $[47{,}44;\; 78{,}56]$    & $7{,}94$ ($2{,}00\times 10^{-15}$) & $[48{,}41;\; 80{,}60]$    & $1{,}838$ \\
+Karol (post)  & Italia & 156    & 280.606   & $[131{,}53;\; 180{,}47]$  & $12{,}49$ ($<10^{-30}$)            & $[132{,}48;\; 182{,}49]$  & $1{,}883$ \\
+Jaslene (post)& USA    & 501    & 1.922.617 & $[457{,}13;\; 544{,}87]$  & $22{,}39$ ($<10^{-30}$)            & $[458{,}08;\; 546{,}85]$  & $1{,}917$ \\
+Shirley (post)& USA    & 42.366 & 1.048.577 & $[41.970{,}8;\; 42.761{,}2]$ & $210{,}12$ ($<10^{-30}$)        & $[41.963{,}5;\; 42.771{,}4]$ & $1{,}955$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Il confronto evidenzia due limiti strutturali dell'approccio asintotico di Wald sui conteggi rari:
+\begin{enumerate}
+  \item \textbf{Simmetria distorta e limiti impossibili:} su \emph{Karol} pre-evento ($n=2$ su
+  $N=284.311$), la formula gaussiana simmetrica di Wald genera un limite inferiore negativo e
+  fisicamente privo di senso ($-0{,}77$ nascite), mentre l'intervallo esatto di Garwood
+  ($[0{,}24;\; 7{,}22]$) rispetta la positività e l'asimmetria a destra della distribuzione di
+  Poisson.
+  \item \textbf{Significatività apparente già a singola cifra:} testato contro il riferimento
+  nullo $H_0: p = 0$, lo Z-score di Wald supera la soglia convenzionale $1{,}96$ già con
+  appena $6$--$8$ nascite su $1{,}8$--$1{,}9$ milioni di nati (Jaslene $p=0{,}014$, Nevaeh
+  $p=0{,}0047$) e raggiunge $p = 3{,}11\times 10^{-4}$ con $13$ nascite (Elodie) e
+  $p = 2{,}00\times 10^{-15}$ con $63$ nascite (Chanel). Sostituendo l'ipotesi nulla con il
+  limite inferiore di Garwood, $Z_R$ separa invece con chiarezza le baseline fragili
+  ($Z_R = 1{,}24$--$1{,}69$) dai conteggi post-evento strutturalmente consolidati
+  ($Z_R \ge 1{,}88$--$1{,}96$).
+\end{enumerate}
+
 \section{Applicazione all'Event Study confermativo ($N=152$)}
 
 Per ciascuno dei 152 eventi mediatici, $Z_R$ è stato calcolato sulla somma dei conteggi
 grezzi nella finestra post-evento (fino a 2 anni), la stessa finestra usata per il calcolo
-della frequenza post-evento già riportato nella tesi (Tabella \ref{tab:eventstudy}).
+della frequenza post-evento già riportato nella tesi (Tabella \ref{tab:eventstudy}). In fase
+di verifica sui dati grezzi italiani è stato inoltre corretto un difetto di aggregazione nello
+script di estrazione: le varianti ortografiche con apostrofo o accento (es.\ \texttt{CELINE'}
+con conteggio unitario nel 2024 accanto a \texttt{CELINE} con 661 nascite) venivano
+sovrascritte anziché sommate dopo la normalizzazione; aggregando correttamente tutte le
+varianti per nome/anno/sesso, il caso ``Celine, IT, 2023'' presenta in realtà
+$n_{\text{post}}=663$ ($Z_R=1{,}923$), risultando pienamente solido.
 
 \begin{table*}[t]
 \centering
@@ -132,10 +194,10 @@ della frequenza post-evento già riportato nella tesi (Tabella \ref{tab:eventstu
 \textbf{categoria} & \textbf{$N$} & \textbf{$Z_R$ min} & \textbf{mediana} & \textbf{$Z_R$ max} & \textbf{med. $n_{post}$} \\
 \midrule
 Cinema \& Serie TV      & 71  & 1,455 & 1,935 & 1,956 & 1.483 \\
-Musica \& Pop Culture   & 46  & 0,975 & 1,929 & 1,955 & 956   \\
-Sport                   & 35  & 1,375 & 1,932 & 1,953 & 1.200 \\
+Musica \& Pop Culture   & 46  & 1,696 & 1,929 & 1,955 & 956   \\
+Sport                   & 35  & 1,375 & 1,935 & 1,953 & 1.440 \\
 \midrule
-\textbf{Totale}         & \textbf{152} & \textbf{0,975} & \textbf{1,932} & \textbf{1,956} & \textbf{1.200} \\
+\textbf{Totale}         & \textbf{152} & \textbf{1,375} & \textbf{1,933} & \textbf{1,956} & \textbf{1.330} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -153,7 +215,6 @@ esiguo) sono riportate in Tabella \ref{tab:eventstudy_fragili}.
 \toprule
 \textbf{nome} & \textbf{categoria} & \textbf{paese} & \textbf{$n_{pre}$} & \textbf{$n_{post}$} & \textbf{$Z_R$} \\
 \midrule
-Celine  & Musica \& Pop Culture & IT & 168 & 1  & 0,975 \\
 Lautaro & Sport                 & IT & 4   & 3  & 1,375 \\
 Harry   & Cinema \& Serie TV    & IT & 3   & 4  & 1,455 \\
 Nemo    & Cinema \& Serie TV    & US & 6   & 5  & 1,510 \\
@@ -161,6 +222,7 @@ Dwyane  & Sport                 & US & 10  & 8  & 1,607 \\
 Andriy  & Sport                 & IT & 4   & 13 & 1,686 \\
 Cher    & Musica \& Pop Culture & US & 20  & 14 & 1,696 \\
 Woody   & Cinema \& Serie TV    & US & 17  & 18 & 1,728 \\
+Arisa   & Musica \& Pop Culture & IT & 17  & 19 & 1,735 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -168,12 +230,13 @@ Woody   & Cinema \& Serie TV    & US & 17  & 18 & 1,728 \\
 \textbf{Lettura.} La stragrande maggioranza dei 152 eventi (mediana $Z_R = 1{,}93$ in tutte e
 tre le categorie) poggia su conteggi post-evento vicini al riferimento asintotico, cioè
 strutturalmente solidi. Una minoranza di code (meno di 10 eventi su 152) mostra conteggi
-post-evento a una cifra o poco più, dove la distanza dal riferimento è maggiore: un'informazione
-complementare, non contraddittoria, rispetto al test di Wilcoxon già riportato nella tesi:
-quest'ultimo valuta se l'effetto (variazione percentuale rispetto ai controlli) è sistematico
-sull'insieme dei 152 eventi, mentre $Z_R$ valuta quanto il conteggio grezzo di ciascun singolo
-evento sia strutturalmente solido come base per quella stima. Il caso ``Celine, IT, 2023''
-($n_{post}=1$) è quello più esposto in assoluto.
+post-evento a una o due cifre basse, dove la distanza dal riferimento è maggiore:
+un'informazione complementare, non contraddittoria, rispetto al test di Wilcoxon già riportato
+nella tesi: quest'ultimo valuta se l'effetto (variazione percentuale rispetto ai controlli) è
+sistematico sull'insieme dei 152 eventi, mentre $Z_R$ valuta quanto il conteggio grezzo di
+ciascun singolo evento sia strutturalmente solido come base per quella stima. Il caso
+``Lautaro, IT, 2024'' ($n_{post}=3$, legato anche alla chiusura della finestra ISTAT al 2024)
+risulta il più esposto in assoluto nella coda inferiore.
 
 \section{Sintesi}
 

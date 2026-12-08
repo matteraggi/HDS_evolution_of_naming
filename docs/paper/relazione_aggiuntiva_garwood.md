@@ -21,14 +21,20 @@ completamente: Z_R dipende solo dal conteggio grezzo n, non dalla popolazione to
 questa cancellazione a rendere l'indice immune all'inflazione di significatività causata da un
 denominatore enorme.
 
-**Come interpretiamo l'indice in questa relazione.** Per costruzione, Z_R(n) cresce in modo
-monotono e converge asintoticamente al valore normale standard 1,96 (quantile normale al 97,5%).
-Lo utilizziamo coerentemente con la descrizione datane dallo stesso autore ("a standardized
-descriptive index of structural distance"), come **indice continuo della distanza strutturale di
-ciascuna stima dal proprio riferimento asintotico 1,96**. Valori di Z_R più vicini a 1,96 indicano
-conteggi la cui stima è strutturalmente più solida (meno esposta all'illusione di precisione della
-scala del database); valori più lontani segnalano conteggi la cui apparente robustezza statistica
-poggia su una base numerica più esigua.
+**Come interpretiamo l'indice in questa relazione (proprietà asintotica).** Per costruzione
+matematica, usando i quantili esatti della distribuzione χ², Z_R(n) è una funzione strettamente
+crescente di n che converge asintoticamente a 1,95996... *dal basso*, senza mai raggiungere
+esattamente la soglia 1,96 per alcun conteggio finito n (ad esempio: Z_R(23) = 1,756,
+Z_R(463) = 1,916, Z_R(10⁶) = 1,9590, Z_R(10⁸) = 1,9599). Questo comportamento deriva dall'asimmetria
+della distribuzione esatta di Poisson rispetto all'approssimazione normale simmetrica. Pertanto,
+un criterio binario "Z_R ≥ 1,96 sì/no" non verrebbe mai soddisfatto da nessun conteggio finito
+reale. Coerentemente con la descrizione datane dallo stesso autore ("a standardized descriptive index
+of structural distance"), utilizziamo quindi Z_R(n) come **indice continuo della distanza strutturale**
+di ciascuna stima dal proprio riferimento asintotico 1,96 (calcolato con quantili esatti tramite
+`scipy.stats.chi2.ppf`). Valori di Z_R più vicini a 1,96 indicano conteggi la cui stima è
+strutturalmente più solida (meno esposta all'illusione di precisione della scala del database);
+valori più lontani segnalano conteggi la cui apparente robustezza statistica poggia su una base
+numerica più esigua.
 
 ## 2. Applicazione a RQ2: le 17 storie di picco/crollo
 
@@ -69,25 +75,56 @@ baseline fragile. I quattro casi di flessione (Hillary, Kobe, Alexa, Erica) most
 post entrambi ravvicinati al riferimento (1,91–1,94), partendo da conteggi già nell'ordine delle
 centinaia/migliaia.
 
+### 2.1 Confronto diretto: approccio asintotico di Wald vs. test di Garwood
+
+Per rendere visibile concretamente la patologia segnalata da Roccetti (2026), la tabella seguente
+confronta, su una selezione di casi rappresentativi di RQ2, gli intervalli di confidenza al 95% e
+la statistica Z_Wald = p_hat / SE_Wald (contro H0: p = 0) rispetto ai limiti esatti di Garwood e
+all'indice Z_R:
+
+| caso (fase) | paese | n | N totale | IC Wald 95% | Z_Wald (p-value) | IC Garwood 95% | Z_R |
+|---|---|---|---|---|---|---|---|
+| Karol (pre) | Italia | 2 | 284.311 | [-0,77; 4,77] | 1,41 (1,57e-01) | [0,24; 7,22] | 1,243 |
+| Jaslene (pre) | USA | 6 | 1.901.209 | [1,20; 10,80] | 2,45 (1,43e-02) | [2,20; 13,06] | 1,551 |
+| Nakia (pre) | USA | 7 | 1.458.209 | [1,81; 12,19] | 2,65 (8,15e-03) | [2,81; 14,42] | 1,582 |
+| Nevaeh (pre) | USA | 8 | 1.816.036 | [2,46; 13,54] | 2,83 (4,68e-03) | [3,45; 15,76] | 1,607 |
+| Elodie (pre) | Italia | 13 | 227.877 | [5,93; 20,07] | 3,61 (3,11e-04) | [6,92; 22,23] | 1,686 |
+| Chanel (post) | Italia | 63 | 269.673 | [47,44; 78,56] | 7,94 (2,00e-15) | [48,41; 80,60] | 1,838 |
+| Karol (post) | Italia | 156 | 280.606 | [131,53; 180,47] | 12,49 (< 1e-30) | [132,48; 182,49] | 1,883 |
+| Jaslene (post) | USA | 501 | 1.922.617 | [457,13; 544,87] | 22,39 (< 1e-30) | [458,08; 546,85] | 1,917 |
+| Shirley (post) | USA | 42.366 | 1.048.577 | [41.970,8; 42.761,2] | 210,12 (< 1e-30) | [41.963,5; 42.771,4] | 1,955 |
+
+Il confronto evidenzia due limiti strutturali di Wald sui conteggi rari:
+1. **Simmetria distorta e limiti impossibili:** su Karol pre-evento (n=2), l'intervallo simmetrico
+   di Wald produce un limite inferiore negativo (-0,77 nascite), fisicamente privo di senso; Garwood
+   restituisce [0,24; 7,22], rispettando la positività e l'asimmetria della Poisson.
+2. **Significatività apparente già a singola cifra:** contro H0: p = 0, Z_Wald supera 1,96 già con
+   6-8 nascite su 1,8-1,9 milioni (Jaslene p=0,014, Nevaeh p=0,0047) e scende a p=3,11e-04 con 13
+   nascite (Elodie); Z_R separa invece con chiarezza le baseline fragili (1,24–1,69) dai conteggi
+   post-evento consolidati (1,88–1,96).
+
 ## 3. Applicazione all'Event Study confermativo (N=152)
 
 Per ciascuno dei 152 eventi mediatici, Z_R è stato calcolato sulla somma dei conteggi grezzi nella
 finestra post-evento (fino a 2 anni), la stessa finestra usata per il calcolo della frequenza
-post-evento già riportato nella tesi:
+post-evento già riportato nella tesi. In fase di verifica sui dati grezzi italiani è stato inoltre
+corretto un difetto di aggregazione nello script: le varianti ortografiche con apostrofo o accento
+(es. `CELINE'` con conteggio unitario nel 2024 accanto a `CELINE` con 661 nascite) venivano
+sovrascritte anziché sommate dopo la normalizzazione; aggregando correttamente tutte le varianti,
+il caso "Celine, IT, 2023" presenta in realtà n_post=663 (Z_R=1,923), risultando pienamente solido.
 
 | categoria | N eventi | Z_R minimo | mediana | Z_R massimo | mediana n_post |
 |---|---|---|---|---|---|
 | Cinema & Serie TV | 71 | 1,455 | 1,935 | 1,956 | 1.483 |
-| Musica & Pop Culture | 46 | 0,975 | 1,929 | 1,955 | 956 |
-| Sport | 35 | 1,375 | 1,932 | 1,953 | 1.200 |
-| **Totale** | **152** | **0,975** | **1,932** | **1,956** | **1.200** |
+| Musica & Pop Culture | 46 | 1,696 | 1,929 | 1,955 | 956 |
+| Sport | 35 | 1,375 | 1,935 | 1,953 | 1.440 |
+| **Totale** | **152** | **1,375** | **1,933** | **1,956** | **1.330** |
 
 Le otto storie strutturalmente più distanti dal riferimento asintotico (Z_R più basso, quelle il
 cui impatto netto DiD in Tabella 18 poggia sul conteggio grezzo post-evento più esiguo):
 
 | nome | categoria | paese | anno | n_pre | n_post | Z_R (post) |
 |---|---|---|---|---|---|---|
-| Celine | Musica & Pop Culture | IT | 2023 | 168 | 1 | 0,975 |
 | Lautaro | Sport | IT | 2024 | 4 | 3 | 1,375 |
 | Harry | Cinema & Serie TV | IT | 2001 | 3 | 4 | 1,455 |
 | Nemo | Cinema & Serie TV | US | 2003 | 6 | 5 | 1,510 |
@@ -95,23 +132,25 @@ cui impatto netto DiD in Tabella 18 poggia sul conteggio grezzo post-evento più
 | Andriy | Sport | IT | 2003 | 4 | 13 | 1,686 |
 | Cher | Musica & Pop Culture | US | 1999 | 20 | 14 | 1,696 |
 | Woody | Cinema & Serie TV | US | 2010 | 17 | 18 | 1,728 |
+| Arisa | Musica & Pop Culture | IT | 2012 | 17 | 19 | 1,735 |
 
 **Lettura.** La stragrande maggioranza dei 152 eventi (mediana Z_R=1,93 in tutte e tre le
 categorie) poggia su conteggi post-evento vicini al riferimento asintotico, cioè strutturalmente
-solidi. Una minoranza di code (meno di 10 eventi su 152) mostra conteggi post-evento a una cifra o
-poco più, dove la distanza dal riferimento è maggiore: un'informazione complementare, non
+solidi. Una minoranza di code (meno di 10 eventi su 152) mostra conteggi post-evento a una o due
+cifre basse, dove la distanza dal riferimento è maggiore: un'informazione complementare, non
 contraddittoria, rispetto al test di Wilcoxon già riportato nella tesi: quest'ultimo valuta se
 l'effetto (variazione percentuale rispetto ai controlli) è sistematico sull'insieme dei 152 eventi,
 mentre Z_R valuta quanto il conteggio grezzo di ciascun singolo evento sia strutturalmente solido
-come base per quella stima. Il caso "Celine, IT, 2023" (n_post=1) è quello più esposto in assoluto.
+come base per quella stima. Il caso "Lautaro, IT, 2024" (n_post=3, legato anche alla chiusura
+della finestra ISTAT al 2024) risulta il più esposto in assoluto nella coda inferiore.
 
 ## 4. Sintesi
 
 Su entrambi i sottoinsiemi (RQ2 e Event Study), l'indice di distanza strutturale conferma un
-quadro coerente con quanto già discusso nella tesi in termini di limiti dei casi a bassa numerosità:
-i conteggi con base numerica più esigua (singola/doppia cifra) sono sistematicamente quelli
-strutturalmente più distanti dal riferimento asintotico, mentre la stragrande maggioranza dei casi
-(inclusi quelli con rapporti di crescita percentualmente più eclatanti) poggia su una base
+quadro coerente con quanto già discusso nella tesi in termini di limiti dei casi a bassa
+numerosità: i conteggi con base numerica più esigua (singola/doppia cifra) sono sistematicamente
+quelli strutturalmente più distanti dal riferimento asintotico, mentre la stragrande maggioranza dei
+casi (inclusi quelli con rapporti di crescita percentualmente più eclatanti) poggia su una base
 numerica sufficientemente solida da collocarsi vicino al riferimento. Questo rafforza, con una
 misura indipendente dal denominatore del database, un limite già dichiarato nella tesi (il rischio
 di survivorship bias sui casi a bassa numerosità), individuando puntualmente i candidati più

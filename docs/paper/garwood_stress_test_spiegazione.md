@@ -152,16 +152,15 @@ post-evento (fino a 2 anni, la stessa finestra usata per calcolare `post_freq_pe
 | categoria | N eventi | Z_post minimo | mediana | Z_post massimo | mediana n_post |
 |---|---|---|---|---|---|
 | Cinema & Serie TV | 71 | 1,455 | 1,935 | 1,956 | 1.483 |
-| Musica & Pop Culture | 46 | 0,975 | 1,929 | 1,955 | 956 |
-| Sport | 35 | 1,375 | 1,932 | 1,953 | 1.200 |
-| **TOTALE** | **152** | **0,975** | **1,932** | **1,956** | **1.200** |
+| Musica & Pop Culture | 46 | 1,696 | 1,929 | 1,955 | 956 |
+| Sport | 35 | 1,375 | 1,935 | 1,953 | 1.440 |
+| **TOTALE** | **152** | **1,375** | **1,933** | **1,956** | **1.330** |
 
 Le 8 storie più fragili in assoluto (Z_post più basso — cioè quelle il cui "impatto netto DiD"
 riportato in Tabella 18 poggia sul conteggio grezzo post-evento più esiguo):
 
 | nome | categoria | paese | anno | n_pre (somma 3a) | n_post (somma 2a) | Z_post |
 |---|---|---|---|---|---|---|
-| Celine | Musica & Pop Culture | IT | 2023 | 168 | **1** | 0,975 |
 | Lautaro | Sport | IT | 2024 | 4 | 3 | 1,375 |
 | Harry | Cinema & Serie TV | IT | 2001 | 3 | 4 | 1,455 |
 | Nemo | Cinema & Serie TV | US | 2003 | 6 | 5 | 1,510 |
@@ -169,12 +168,10 @@ riportato in Tabella 18 poggia sul conteggio grezzo post-evento più esiguo):
 | Andriy | Sport | IT | 2003 | 4 | 13 | 1,686 |
 | Cher | Musica & Pop Culture | US | 1999 | 20 | 14 | 1,696 |
 | Woody | Cinema & Serie TV | US | 2010 | 17 | 18 | 1,728 |
+| Arisa | Musica & Pop Culture | IT | 2012 | 17 | 19 | 1,735 |
 
-Il caso "Celine, IT, 2023" con n_post=1 salta all'occhio e merita una verifica manuale prima di
-qualunque uso in presentazione — probabilmente è un evento diverso dal "Celine Dion" citato nella
-Sezione Risultati (quello ha una base molto più larga, si veda il confronto USA/Italia nel testo),
-forse un nome poco frequente o un anno con dati sparsi. Vale la pena controllarlo nel dataset grezzo
-prima di citare questo numero.
+*(Nota risolta: il precedente "Celine, IT, 2023" con n_post=1 era causato da un bug di sovrascrittura in `19_garwood_stress_test.py`: nel 2024 la riga sporca `CELINE'` con count=1 sovrascriveva `CELINE`=661 dopo la normalizzazione. Con l'aggregazione `+=` corretta, Celine IT 2023 ha `n_post = 663` e `Z = 1,923`.)*
+
 
 **Lettura d'insieme**: la stragrande maggioranza dei 152 eventi (mediana Z=1,93 in tutte e tre le
 categorie) poggia su conteggi post-evento ragionevolmente solidi, vicini all'asintoto. Solo una

@@ -156,7 +156,7 @@ def main():
         "table19_gender_neutral.csv", "table19.tex",
         "Nomi Gender-Neutral / Unissex, USA vs Italia, 1999-2024 (RQ3)",
         "tab:gender_neutral", wide=True, fontsize="\\footnotesize",
-        colspec=f"{P('2.3cm')} c c c c c {P('2.2cm')}",
+        colspec=f"{P('2.3cm')} c c c c c c {P('2.2cm')}",
     )
 
 

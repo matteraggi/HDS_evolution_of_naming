@@ -42,11 +42,13 @@ import os
 import unicodedata
 from collections import defaultdict
 
-from scipy.stats import chi2
+from scipy.stats import chi2, norm
 
 BASE = os.path.join(os.path.dirname(__file__), "..", "..")
 US_PATH = os.path.join(BASE, "dataset", "processed", "us_names_long.csv")
 IT_PATH = os.path.join(BASE, "dataset", "istat", "istat_contanomi_full.csv")
+US_DIV_PATH = os.path.join(BASE, "dataset", "processed", "us_diversity_metrics.csv")
+IT_DIV_PATH = os.path.join(BASE, "dataset", "processed", "it_diversity_metrics.csv")
 
 MOVIE_PATH = os.path.join(BASE, "dataset", "movie_events_dataset.csv")
 MUSIC_PATH = os.path.join(BASE, "dataset", "music_events_dataset.csv")
@@ -54,6 +56,7 @@ SPORTS_PATH = os.path.join(BASE, "dataset", "sports_events_dataset.csv")
 
 OUT_SPIKES = os.path.join(BASE, "dataset", "processed", "garwood_stress_test_spikes.csv")
 OUT_EVENTS = os.path.join(BASE, "dataset", "processed", "garwood_stress_test_event_study.csv")
+OUT_WALD = os.path.join(BASE, "dataset", "processed", "garwood_vs_wald_comparison.csv")
 OUT_TABLE = os.path.join(BASE, "docs", "paper", "tables", "table21_garwood_stress_test.csv")
 
 ALPHA = 0.05
@@ -101,24 +104,24 @@ def garwood_z(n: int, alpha: float = ALPHA) -> float:
 
 
 def load_us_counts():
-    data = defaultdict(dict)
+    data = defaultdict(lambda: defaultdict(int))
     with open(US_PATH, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             name_norm = normalize(r["name"])
             sex = r["sex"].upper()
             year = int(r["year"])
-            data[(name_norm, sex)][year] = int(r["count"])
+            data[(name_norm, sex)][year] += int(r["count"])
     return data
 
 
 def load_it_counts():
-    data = defaultdict(dict)
+    data = defaultdict(lambda: defaultdict(int))
     with open(IT_PATH, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             name_norm = normalize(r["name"])
             sex = r["gender"].upper()
             year = int(r["year"])
-            data[(name_norm, sex)][year] = int(round(float(r["count"])))
+            data[(name_norm, sex)][year] += int(round(float(r["count"])))
     return data
 
 
@@ -276,9 +279,69 @@ def run_event_study():
     return rows, summary
 
 
+def load_total_births():
+    totals = {}
+    for country, path in (("USA", US_DIV_PATH), ("Italia", IT_DIV_PATH)):
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                sex = r["sex"].upper()
+                if sex in ("M", "F"):
+                    totals[(country, int(r["year"]), sex)] = int(r["total_births"])
+    return totals
+
+
+def run_wald_comparison():
+    totals = load_total_births()
+    rows = []
+    for category, country, name, sex, year, n_pre, n_post in SPIKE_ROSTER:
+        for phase, yr_ref, n in (("pre", year - 1, n_pre), ("post", year, n_post)):
+            N = totals[(country, yr_ref, sex)]
+            p = n / N
+            se_wald = math.sqrt(p * (1.0 - p) / N)
+            z_wald = p / se_wald
+            p_wald = 2.0 * (1.0 - norm.cdf(z_wald))
+            half_width = 1.96 * math.sqrt(n * (1.0 - p))
+            wald_ll = n - half_width
+            wald_lu = n + half_width
+            garwood_ll = chi2.ppf(ALPHA / 2.0, df=2 * n) / 2.0
+            garwood_lu = chi2.ppf(1.0 - ALPHA / 2.0, df=2 * (n + 1)) / 2.0
+            z_r = garwood_z(n)
+            rows.append({
+                "nome": name,
+                "paese": country,
+                "fase": phase,
+                "anno_rif": yr_ref,
+                "n": n,
+                "N_tot": N,
+                "wald_ll": round(wald_ll, 2),
+                "wald_lu": round(wald_lu, 2),
+                "Z_wald": round(z_wald, 2),
+                "p_wald": f"{p_wald:.2e}",
+                "garwood_ll": round(garwood_ll, 2),
+                "garwood_lu": round(garwood_lu, 2),
+                "Z_R": round(z_r, 3),
+            })
+
+    fieldnames = ["nome", "paese", "fase", "anno_rif", "n", "N_tot",
+                  "wald_ll", "wald_lu", "Z_wald", "p_wald",
+                  "garwood_ll", "garwood_lu", "Z_R"]
+    with open(OUT_WALD, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"\n=== Confronto Wald vs Garwood -> {OUT_WALD} ===")
+    for r in rows:
+        if r["n"] <= 15 or r["nome"] in ("Chanel", "Karol", "Jaslene", "Shirley"):
+            print(f"{r['nome']:8s} ({r['fase']:4s}) n={r['n']:5d} N={r['N_tot']:7d} | "
+                  f"Wald=[{r['wald_ll']:7.2f},{r['wald_lu']:8.2f}] Z_W={r['Z_wald']:6.2f} p={r['p_wald']} | "
+                  f"Garwood=[{r['garwood_ll']:7.2f},{r['garwood_lu']:8.2f}] Z_R={r['Z_R']:.3f}")
+    return rows
+
+
 def main():
     run_spike_roster()
     run_event_study()
+    run_wald_comparison()
 
 
 if __name__ == "__main__":
