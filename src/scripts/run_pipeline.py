@@ -37,6 +37,7 @@ PIPELINE = [
     "07f_event_study_sports.py",
     "07g_plot_sports_event_study.py",
     "07h_cross_category_event_study.py",
+    "07j_event_study_horizon_did.py",
     "08_us_italy_name_overlap.py",
     "08b_us_italy_distribution_similarity.py",
     "10_exhaustive_spike_table.py",

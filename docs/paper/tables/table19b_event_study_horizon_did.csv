@@ -1,0 +1,13 @@
+Orizzonte,Categoria,N,Media DiD (%),Mediana DiD (%),Wilcoxon W,p,Esito
+t+1,Cinema & Serie TV,70,+230.5%,+12.3%,448.0,3.33e-06,Significativo
+t+1,Musica & Pop Culture,45,+206.3%,+34.2%,205.0,2.60e-04,Significativo
+t+1,Sport,34,+74.1%,+3.9%,205.0,1.17e-01,Non significativo
+t+1,TOTALE,149,+187.5%,+10.7%,2469.0,3.42e-09,Significativo
+t+3,Cinema & Serie TV,64,+271.2%,+15.7%,443.0,6.54e-05,Significativo
+t+3,Musica & Pop Culture,41,+245.1%,+13.3%,241.0,1.32e-02,Significativo
+t+3,Sport,31,+94.7%,-1.2%,214.0,5.17e-01,Non significativo
+t+3,TOTALE,136,+223.1%,+9.9%,2616.0,9.18e-06,Significativo
+t+5,Cinema & Serie TV,61,+367.4%,+15.3%,505.0,1.56e-03,Significativo
+t+5,Musica & Pop Culture,36,+200.0%,+14.3%,225.0,9.15e-02,Non significativo
+t+5,Sport,28,+100.7%,-2.2%,198.0,9.20e-01,Non significativo
+t+5,TOTALE,125,+259.4%,+7.8%,2597.0,9.57e-04,Significativo

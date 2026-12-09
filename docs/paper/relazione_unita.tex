@@ -1,0 +1,1046 @@
+% !TEX encoding = UTF-8
+% Relazione unita: L'Evoluzione dei Nomi (USA vs. Italia) + Inference Stress Test di Roccetti (2026) / Garwood (1936)
+% Formato: IEEEtran (Conference Paper)
+
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{0pt} % nessun rientro a inizio paragrafo, come per gli a capo con \\
+% niente righe isolate: l'ultima riga di un paragrafo non finisce da sola in cima a una
+% colonna/pagina nuova (widow) e la prima non resta da sola in fondo (club)
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+
+\title{L'Evoluzione dei Nomi: Diversità Culturale, Influenza dei Media e Individualismo nei Nomi dei Neonati (USA vs. Italia)}
+
+\author{
+\IEEEauthorblockN{Elia Friberg}
+\IEEEauthorblockA{Alma Mater Studiorum, Università di Bologna}
+\and
+\IEEEauthorblockN{Matteo Raggi}
+\IEEEauthorblockA{Alma Mater Studiorum, Università di Bologna}
+}
+
+\maketitle
+
+\begin{abstract}
+Questo lavoro analizza come sono cambiate le scelte dei nomi dei neonati negli Stati Uniti (1880--2025)
+e in Italia (1999--2024), mettendo a confronto due culture diverse per comprendere le mode onomastiche,
+l'impatto dei mass media e l'evoluzione dei ruoli di genere. Attraverso l'analisi dei dati di milioni
+di nascite, emergono tre risultati principali. Primo, in entrambi i paesi i genitori cercano sempre più
+nomi unici e variati, riducendo la concentrazione sui pochi nomi tradizionali del passato, mentre le
+preferenze americane e italiane si stanno lentamente avvicinando. Secondo, analizzando 152 eventi nel
+mondo del cinema, della musica e dello sport, dimostriamo che i personaggi dei film e delle serie TV
+(+232\%) e le star della musica pop (+263\%) scatenano vere e proprie mode collettive che durano negli
+anni. Per verificare che i segnali sui conteggi rari non siano artefatti indotti dalla scala massiva dei
+database nazionali, applichiamo inoltre l'\emph{inference stress test} esatto di Poisson/Garwood proposto
+da Roccetti (2026) ai 17 casi-studio di picco/crollo e ai 152 eventi dell'Event Study, confermando la
+solidità strutturale della grande maggioranza delle stime e isolando puntualmente le code a bassa
+numerosità. Terzo, la diffusione dei nomi gender-neutral (unissex) mostra una profonda differenza
+culturale: negli USA l'uso di nomi neutri è in costante crescita (dal 7,3\% all'8,8\%), mentre in Italia
+rimane un fenomeno quasi del tutto assente (sotto lo 0,2\%).
+\end{abstract}
+
+\begin{IEEEkeywords}
+diversità onomastica, individualismo culturale, test di Mann-Kendall, event study, test di Garwood, inference stress test, nomi dei neonati, confronto USA-Italia
+\end{IEEEkeywords}
+
+\section{Introduzione}
+
+Scegliere il nome di un figlio è, all'apparenza, una delle decisioni più intime e private che un genitore
+possa prendere. Nonostante questo, l'analisi demografica su grande scala rivela come la scelta sia fortemente
+condizionata da dinamiche sociali collettive: milioni di genitori, senza alcuna coordinazione esplicita,
+finiscono per convergere simultaneamente sulle medesime preferenze per poi abbandonarle in blocco nel
+giro di pochi anni.
+Questo fenomeno solleva un interrogativo sociologico fondamentale: quanto di genuinamente ``individuale''
+permane in una decisione anagrafica e in che misura essa sia invece guidata da forze esterne,
+quali la cultura di massa, lo shock mediatico, le trasformazioni valoriali o le normative nazionali?
+
+A differenza di altri domini culturali (come la musica, la moda di abbigliamento o i prodotti mediatici)
+in cui le preferenze individuali sono sollecitate da campagne pubblicitarie o da algoritmi di raccomandazione
+(tematiche vagliate in fase preliminare di ricerca, quali i bias nei sistemi di raccomandazione
+o la teoria dell'onnivoro culturale sui dati GSS), l'onomastica rappresenta un cosiddetto
+\textbf{osservatorio di laboratorio ``puro''} \cite{lieberson2000}.
+In pratica non esiste un'industria commerciale che promuova attivamente un nome a discapito di un altro,
+e di conseguenza, le fluttuazioni temporali riflettono quasi esclusivamente l'evoluzione spontanea
+del gusto sociale e l'impatto degli stimoli ambientali.
+
+Dal punto di vista teorico, il dibattito sociologico sul gusto sociale si articola principalmente
+attorno a due paradigmi interpretativi complementari. Da un lato, il modello delle mode interne
+formalizzato da Lieberson \cite{lieberson2000} e Lieberson e Bell \cite{lieberson1992} interpreta
+l'evoluzione dei nomi come un processo prevalentemente endogeno, regolato da meccanismi spontanei
+di saturazione e da latenti dinamiche di distinzione sociale, in cui i genitori abbandonano i nomi divenuti
+troppo popolari per adottare altre varianti.
+Dall'altro lato, la prospettiva di Twenge et al. \cite{twenge2010, twenge2016} collega il costante
+declino della quota dei nomi tradizionali nei paesi occidentali ad una trasformazione valoriale di lungo
+periodo verso un crescente individualismo culturale, in cui la decisione anagrafica diventa un veicolo per
+affermare l'unicità e la singolarità del neonato anziché la sua appartenenza comunitaria.
+
+A questa dinamica valoriale di lungo periodo si sovrappone, nei decenni più recenti,
+il potente catalizzatore della globalizzazione. La diffusione capillare di infrastrutture di
+distribuzione culturale su scala mondiale, le piattaforme di streaming cinematografico e televisivo,
+le reti musicali globali e i social media, ha ridotto drasticamente i tempi e le barriere
+nella circolazione dei simboli e mode. Di conseguenza, shock culturali originati in un preciso contesto
+(come una serie TV di successo o un'icona della musica pop globale) sono in grado di sollecitare
+simultaneamente le preferenze dei genitori su entrambe le sponde dell'Atlantico, guidando una
+convergenza distributiva tra paesi storicamente distinti per tradizioni e vincoli normativi,
+come gli Stati Uniti e l'Italia.
+Più di recente, Ogihara \cite{ogihara2025a} e Fan et al. \cite{fan2025} hanno validato l'impiego
+delle quote di concentrazione dei nomi dominanti come \emph{proxy} statisticamente affidabile
+per misurare la diversità complessiva dell'onomastica, anche in presenza di distribuzioni storiche
+parzialmente troncate.
+
+Nonostante la ricchezza di questi contributi, la quasi totalità degli studi esistenti si limita ad
+un'analisi mono-nazionale (focalizzata prevalentemente sul contesto statunitense o anglosassone).
+Manca nella letteratura uno studio comparativo che metta a confronto la dinamica americana
+con un contesto continentale europeo caratterizzato da una differente struttura demografica e da vincoli
+giuridico-regolatori più rigidi, come quello italiano.
+Il presente lavoro intende colmare questo vuoto attraverso una comparazione tra
+Stati Uniti (1880--2025) e Italia (1999--2024).
+
+Per strutturare l'indagine empirica in modo rigoroso, il lavoro è organizzato attorno a tre domande
+di ricerca formali ($RQ1, RQ2, RQ3$):
+
+\begin{enumerate}
+  \item \textbf{RQ1 --- Diversificazione di Lungo Periodo e Convergenza USA-Italia}:
+  La diversità dei nomi sta aumentando in modo sistematico in entrambi i contesti nazionali?
+  Le preferenze italiane e americane tendono a convergere a livello distributivo per effetto della
+  globalizzazione mediale, oppure mantengono traiettorie indipendenti?
+  \item \textbf{RQ2 --- Risposta Causale agli Shock Mediatici e Persistenza}:
+  Gli eventi culturali di massa (personaggi cinematografici/TV, star della musica pop, imprese sportive)
+  generano un incremento temporale significativo e causale nell'adozione dei nomi esposti rispetto a
+  controlli non esposti appaiati? Tale risposta è temporanea o mostra un'adozione strutturale
+  permanente nel tempo?
+  \item \textbf{RQ3 --- Evoluzione delle Norme di Genere ed Emergenza dei Nomi Gender-Neutral}:
+  L'evoluzione dei ruoli di genere si traduce in una maggiore diffusione dei nomi non marcati rispetto
+  al sesso (\emph{unisex} / \emph{gender-neutral}), oppure permangono vincoli normativo-culturali
+  differenziali tra America e Italia?
+\end{enumerate}
+
+Il resto del paper è organizzato come segue: la Sezione~\ref{sec:metodologie} descrive i dataset,
+le metriche, la metodologia d'Event Study con controlli appaiati e l'\emph{inference stress test} di
+Roccetti \cite{roccetti2026} basato sull'intervallo esatto di Garwood \cite{garwood1936}; la
+Sezione~\ref{sec:risultati} presenta le evidenze empiriche per ciascuna domanda di ricerca insieme
+alla validazione strutturale sui conteggi rari; la Sezione~\ref{sec:discussione} discute le
+implicazioni sociologiche, la robustezza geografica e strutturale; infine, le Conclusioni sintetizzano
+i contributi principali del lavoro.
+
+\section{Metodologie e Dati}
+\label{sec:metodologie}
+
+\subsection{Fonti dei dati}
+
+Per rispondere alle domande di ricerca è stato necessario basarsi su due record storici di nomi dati
+alla nascita, uno per gli Stati Uniti e uno per l'Italia, che si sono rivelati molto asimmetrici
+per struttura e accessibilità.
+
+\textbf{Stati Uniti:} La fonte primaria usata è stata la \emph{Social Security Administration} (SSA), che dal
+1997 pubblica annualmente l'archivio ``Baby Names from Social Security Card Applications''
+(\url{https://www.ssa.gov/oact/babynames/names.zip}), rilasciato in dominio pubblico. L'archivio
+contiene un file per ogni anno dal 1880 al 2025, con record \texttt{nome,sesso,conteggio} per ogni
+combinazione osservata; l'unico limite dichiarato è una soglia di soppressione statistica per nomi con
+meno di 5 nascite. \\
+Dopo la pulizia, la tabella risultante conta oltre 2,18 milioni di combinazioni
+\texttt{nome/anno/sesso}. \\
+\textbf{Italia:} Il piano di ricerca iniziale prevedeva, per l'Italia, un'acquisizione analoga a
+quella degli Stati Uniti, a partire da un archivio ufficiale scaricabile. Non è stato possibile
+perché l'ISTAT non pubblica una tabella cumulativa bulk \texttt{nome $\times$ anno $\times$ sesso
+$\times$ conteggio} attraverso i suoi canali ufficiali (dovrebbe essere disponibile tramite il
+portale ``Open Data / High Value Datasets'', ma quel dataset non è presente).
+
+La raccolta manuale è stata svolta in una prima fase (2004 e 2006-2024),
+attingendo a 14 PDF ISTAT con nomix.it come fonte secondaria per gli anni non altrimenti reperibili,
+per poi passare, in una seconda fase, allo strumento ufficiale ISTAT ``contanomi'' disponibile online.
+
+L'interfaccia pubblica di contanomi limita la visualizzazione ai primi 10-50 nomi per anno, ma una
+richiesta diretta al servizio ISTAT permette di accedere all'intera distribuzione. Analizzando il
+codice JavaScript dello strumento (\url{istat.it/dati/calcolatori/contanomi/}) è stato
+individuato il servizio web che lo alimenta: un endpoint JSONP non documentato pubblicamente,
+privo di restrizioni in \texttt{robots.txt}.
+
+Il parametro \texttt{limit} della richiesta non è
+vincolato all'intervallo 10-50 mostrato dall'interfaccia: per il 2022-2024 restituisce l'intera
+distribuzione ($\sim$25.000 nomi distinti per sesso, percentuali che sommano a $\sim$100\%, nessuna
+soglia di soppressione osservabile), mentre per gli anni precedenti il servizio impone un limite
+massimo per richiesta non costante e non documentato, individuato per ciascun anno tramite ricerca
+binaria.
+
+La copertura media risultante è dell'86\% delle nascite sui 26 anni, con un minimo del 66\% nel 2021
+(il caso peggiore); si veda Fig.~\ref{fig:istat_coverage} per il dettaglio anno per anno. Poiché
+il servizio restituisce i nomi in ordine di frequenza decrescente, ciò che si perde negli anni a
+copertura parziale è la coda dei nomi più rari: i nomi catturati sono sempre i più diffusi, quelli
+con la quota di nascite maggiore.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_istat_coverage.png}
+\caption{Completezza dei dati ISTAT contanomi per anno, 1999-2024.}
+\label{fig:istat_coverage}
+\end{figure}
+
+Prima di adottare questi dati come fonte primaria sono stati eseguiti due controlli: i valori
+estratti per il 2024 sono stati confrontati con quelli della raccolta manuale, risultando identici;
+l'impatto della copertura
+variabile sulle metriche utilizzate è stato quantificato empiricamente, non assunto (si veda
+Sezione~\ref{sec:validazione}). La finestra comparabile USA/Italia risultante, \textbf{1999-2024} (26
+anni), coincide con il limite reale oltre il quale l'ISTAT non dispone di dati a livello di singolo
+nome.
+
+\input{tables_tex/table1.tex}
+
+\subsection{Pulizia e normalizzazione}
+Per gli Stati Uniti, ogni file annuale è stato aggregato in una tabella (\texttt{anno, nome, sesso,
+conteggio, nascite totali per sesso, frequenza relativa}), con la frequenza relativa calcolata sul
+totale delle nascite dello stesso sesso in quell'anno. Le metriche sono calcolate separatamente per
+sesso, scelta necessaria per la comparabilità con l'Italia. \\
+Per l'Italia, la tabella
+($\sim$219.000 righe) è ottenuta direttamente dal servizio web, con una colonna \texttt{percent}
+verificata essere stata calcolata sul totale reale delle nascite di quell'anno/genere, non solo sul
+sottoinsieme catturato dallo scraping. \\
+Questa proprietà rende possibile usare la quota di
+concentrazione come metrica robusta anche negli anni con copertura non totale.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_us_entropy_1880_2025.png}
+\caption{Entropia di Shannon dei nomi USA, 1880-2025 (figura di approfondimento, non comparativa).}
+\label{fig:us_entropy}
+\end{figure}
+
+\subsection{La metrica di diversità primaria e il ruolo dell'entropia di Shannon}
+
+Il piano di ricerca originario prevedeva l'uso dell'entropia di Shannon come metrica primaria in
+entrambi i paesi:
+\begin{equation}
+H(\text{anno}, \text{sesso}) = -\sum_i p_i \cdot \log_2(p_i)
+\end{equation}
+dove $p_i$ è la frequenza relativa dell'$i$-esimo nome in quell'anno/sesso. Per gli Stati Uniti questo
+calcolo resta diretto (Fig.~\ref{fig:us_entropy}): un minimo relativo attorno agli anni '40-'50 (baby
+boom), seguito da una crescita pressoché ininterrotta dagli anni '60 a oggi.
+
+Per l'Italia, invece, la copertura variabile rende l'entropia calcolata sistematicamente distorta
+verso il basso, e in misura diversa da un anno all'altro; si è quindi mantenuta come metrica primaria
+la \textbf{quota di concentrazione dei primi $N$ nomi} (top-10 e top-50), un proxy di diversità
+validato in letteratura \cite{ogihara2025a} ($r \approx -0{,}96$ a $-0{,}99$ con un indice di varietà
+indipendente), che dipende solo dai nomi più popolari.
+
+\subsection{Validazione scientifica}
+\label{sec:validazione}
+
+Questa sezione distingue esplicitamente due categorie di verifica: \textbf{test di ipotesi formali}
+($H_0$/$H_1$/$\alpha = 0{,}05$ dichiarati, sintetizzati nella Tabella~\ref{tab:formal_hypotheses})
+e \textbf{controlli di robustezza/sensibilità}, che non
+testano un'ipotesi statistica ma quantificano quanto una conclusione cambierebbe con una scelta
+metodologica diversa.
+
+\input{tables_tex/table17.tex}
+
+\input{tables_tex/table14.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_coverage_bias_check.png}
+\caption{Sensibilità dell'entropia di Shannon alla profondità di copertura
+(la quota primi 10/50/100 ha bias esattamente zero a ogni profondità, si veda Tabella~\ref{tab:coverage_bias}).}
+\label{fig:coverage_bias}
+\end{figure}
+
+\textbf{Mann-Kendall} \cite{mann1945, kendall1975}. $H_0$: nessun trend monotono; $H_1$: trend
+monotono (crescente/decrescente). Su tutte le combinazioni testate sui dati USA, $H_0$ è respinta con
+$p < 0{,}001$.
+
+\textbf{Wilcoxon a coppie appaiate} \cite{wilcoxon1945} (livello USA vs Italia, 26 anni appaiati, primi
+10 e primi 50 nomi). $H_0$: mediana delle differenze appaiate uguale a zero. Respinta per entrambi i
+sessi e a entrambe le soglie con $p = 2{,}98 \times 10^{-8}$: l'Italia è sistematicamente più
+concentrata in ogni singolo anno, indipendentemente da quanti nomi si contano.
+
+\textbf{Mann-Kendall sulla serie differenza (USA$-$Italia)}, primi 10 e primi 50: per le femmine il
+risultato è coerente a entrambe le soglie, $H_0$ respinta (primi 10 $p = 1{,}6 \times 10^{-5}$;
+primi 50 $p = 4{,}8 \times 10^{-3}$), divario in riduzione. Per i maschi il risultato dipende dalla
+soglia: $H_0$ non respinta ai primi 10 ($p = 0{,}078$, divario stabile), ma respinta ai primi 50
+($p = 5{,}0 \times 10^{-7}$, divario in lieve allargamento); si veda Sezione~\ref{sec:risultati} per
+la discussione di questa dipendenza dalla soglia.
+
+\textbf{Mann-Kendall sulla similarità coseno USA-Italia}: $H_0$ respinta per entrambi i sessi (maschi
+$p = 2{,}4 \times 10^{-12}$, $\tau = 0{,}98$; femmine $p = 2{,}8 \times 10^{-11}$): convergenza
+statisticamente robusta.
+
+Gli \textbf{intervalli di confidenza bootstrap} sulla pendenza di Sen (percentile, 2000 iterazioni) non
+costituiscono un test di ipotesi formale in senso stretto, la non sovrapposizione è un'euristica
+informale, riportata come conferma supplementare del test Mann-Kendall sulla serie differenza, non
+come prova indipendente.
+
+Il \textbf{controllo di robustezza alla profondità di copertura per la concentrazione e l'entropia} (troncamento artificiale dei due anni
+italiani completi alle profondità reali degli altri anni) mostra che la distorsione sulla quota
+primi 10/50/100 è esattamente zero a ogni profondità testata, mentre l'entropia di Shannon
+mostra una distorsione monotona dal $-19\%$ al $-50\%$ (Tabella~\ref{tab:coverage_bias},
+Fig.~\ref{fig:coverage_bias}): da qui la scelta di riportare l'entropia italiana solo per il
+2022-2024.
+
+Il \textbf{controllo di robustezza della similarità coseno rispetto alla copertura}
+dimostra che il troncamento della distribuzione italiana produce un'alterazione contenuta della
+similarità coseno rispetto agli USA: la distorsione resta sotto l'1,9\% per la maggior parte delle
+profondità storiche osservate, sale fino al 7,2\% al livello di troncamento più severo in assoluto
+(profondità 137, il 2021, l'anno con la copertura peggiore) e scende sotto lo 0,46\% per tutte
+le profondità superiori a 1.000 nomi. \\
+Questo conferma che la misura di convergenza distributiva (coseno) è esente da bias di copertura
+significativo su tutto il periodo 1999-2024.
+
+Il \textbf{controllo di robustezza geografica} (Sezione~\ref{sec:risultati}) usa i dati SSA per stato
+per verificare se i casi-studio RQ2 più solidi si muovono in modo uniforme su tutti gli stati o in
+modo concentrato in pochi: un argomento di plausibilità, non un test formale.
+
+Infine, il \textbf{controllo di robustezza strutturale sui conteggi rari} (Sezioni~\ref{sec:metodologia_garwood} e \ref{sec:risultati_garwood}) applica l'\emph{inference stress test} di Roccetti \cite{roccetti2026}, basato sull'intervallo esatto di Garwood \cite{garwood1936}, per valutare la solidità intrinseca dei conteggi di RQ2 e dell'Event Study in modo completamente indipendente dalla dimensione del denominatore nazionale $N$.
+
+\subsection{Rilevamento di spike ed eventi culturali (RQ2)}
+
+Per ogni \texttt{nome/sesso/anno} si calcola il rapporto tra il conteggio dell'anno e la mediana dei 3 anni
+precedenti, con una soglia minima di conteggio per escludere rumore statistico su numeri piccoli. Il
+metodo produce solo candidati: nessuno è stato accettato senza (a) verifica della plausibilità della
+causa proposta tramite ricerca web indipendente, e (b) verifica di coerenza temporale (l'evento deve
+precedere il picco/crollo di un intervallo compatibile con concepimento e nascita, 9-18 mesi). \\
+Il metodo è stato validato recuperando correttamente tre casi noti in letteratura prima ancora di essere
+confermati via ricerca: Elsa (\emph{Frozen}, 2013), Khaleesi (\emph{Game of Thrones}), Isabella
+(\emph{Twilight}); si veda anche l'ONS britannico \cite{ons2015} per un precedente istituzionale dello
+stesso tipo di analisi.
+
+Lo stesso metodo, invertito, individua i crolli: l'ipotesi è che un evento \emph{negativo} possa
+``bruciare'' un nome così come un evento positivo può lanciarlo, con una soglia di base pre-crollo
+scalata alla popolazione (${\geq}300$ nascite USA, ${\geq}100$ Italia). Durante questa ricerca sono
+stati intercettati e scartati due falsi positivi italiani (``Nicolò'' e ``Desirè''), rivelatisi puri
+artefatti di trascrizione ISTAT: un cambio nella codifica dell'accento a metà serie, con la grafia
+alternativa che assorbe quasi esattamente il conteggio ``mancante'' lo stesso anno.
+
+Il metodo sopra descritto è esplorativo: individua candidati, ma resta esposto al rischio di
+\emph{HARKing} (formulare l'ipotesi causale dopo aver già visto il picco). Per una conferma
+indipendente su scala più ampia, RQ2 include anche un \textbf{Event Study quantitativo} su un campione
+di $N = 152$ eventi mediatici documentati oggettivamente (1999-2024, USA e Italia), estratti da archivi
+ufficiali (Box Office Mojo, Cinetel, Billboard Hot 100, FIMI Top of the Music, Auditel, FIFA, Lega
+Serie A) invece che dal picco osservato nei dati. Per ogni nome esposto si calcola la frequenza media
+pre-evento (media dei 3 anni precedenti) e post-evento (media dei 2 anni successivi), e la variazione
+percentuale tra le due. \\
+Questa variazione viene confrontata con quella di un \textbf{gruppo di
+controllo}: tutti gli altri nomi dello stesso sesso e paese con frequenza pre-evento entro il
+${\pm}35\%$ di quella del nome esposto, di cui si prende la variazione \emph{mediana} nello stesso
+periodo. \\
+L'\textbf{impatto netto DiD} (Difference-in-Differences) è la differenza fra la variazione del
+nome esposto e quella mediana dei controlli: isola l'effetto specifico dell'evento dal trend di fondo
+che il nome avrebbe comunque seguito. \\
+La significatività è testata con Wilcoxon per ranghi con segno
+sulla distribuzione degli impatti netti, per categoria mediatica e sul totale.
+
+\subsection{Inference stress test per conteggi rari: Garwood e indice \texorpdfstring{$Z_R$}{ZR} di Roccetti}
+\label{sec:metodologia_garwood}
+
+Nell'analisi di fenomeni rari su basi dati di grandi dimensioni emerge una distorsione
+statistica ben precisa, diagnosticata da Roccetti \cite{roccetti2026} nel contesto
+dell'epidemiologia e dell'intelligenza artificiale clinica: quando un database conta milioni di
+record, gli strumenti asintotici classici tendono a produrre $p$-value ``ultra significativi''
+che riflettono la scala massiva del denominatore più che la reale solidità del fenomeno osservato.
+I nostri dati di RQ2 e dell'Event Study presentano esattamente questa struttura. Il numero di
+nascite associate a un singolo nome in un dato anno è spesso un \emph{conteggio raro} ($n$),
+osservato però su un denominatore demografico enorme ($N$, pari a $2\text{--}3 \times 10^5$ nati
+annui per sesso in Italia e $1\text{--}2 \times 10^6$ negli Stati Uniti), con una proporzione
+osservata $\hat{p} = n/N$ molto piccola ($n \ll N$).
+
+\textbf{Perché l'approssimazione gaussiana di Wald è inadeguata.} Nell'approccio asintotico
+convenzionale (metodo di Wald), si assume che la variabilità di $\hat{p} = n/N$ segua una curva
+gaussiana simmetrica con errore standard
+\begin{equation}
+\begin{aligned}
+\text{SE}_{\text{Wald}} &= \sqrt{\frac{\hat{p}(1-\hat{p})}{N}}, \\
+\text{IC}_{\text{Wald}}(n) &= n \pm 1{,}96\sqrt{n(1-\hat{p})}
+\end{aligned}
+\label{eq:wald}
+\end{equation}
+e si valuta la significatività contro l'ipotesi nulla $H_0: p = 0$ tramite la statistica
+$Z_{\text{Wald}} = \hat{p}/\text{SE}_{\text{Wald}}$. Come evidenzia Roccetti, applicare questa
+approssimazione normale e simmetrica a conteggi rari e discreti su gruppi molto numerosi introduce
+due distorsioni di fondo. Da un lato, un denominatore $N$ enorme agisce da riduttore di varianza
+che comprime $\text{SE}_{\text{Wald}}$ verso zero, stringendo artificialmente gli intervalli di
+confidenza e abbassando i $p$-value fino a creare una percezione gonfiata di precisione.
+Dall'altro, la distribuzione reale dei conteggi rari non è gaussiana ma discreta, vincolata allo
+zero e asimmetrica a destra. Sui nostri dati a numerosità minima questo significa che l'intervallo
+simmetrico \eqref{eq:wald} può persino scendere sotto zero (nascite negative), e poiché
+$Z_{\text{Wald}} = \sqrt{n/(1-\hat{p})} \approx \sqrt{n}$, il test contro $H_0: p = 0$ supera la
+soglia $1{,}96$ ($p < 0{,}05$) già a partire da $n = 4$, confondendo la semplice diversità da zero
+con la solidità della stima.
+
+\textbf{Intervallo esatto di Garwood e stress test $Z_R$ di Roccetti.} Nel regime degli eventi
+rari ($n \ll N$), la distribuzione binomiale converge praticamente alla distribuzione di Poisson,
+la cui variabilità naturale è ancorata al solo conteggio osservato ($\text{Var} = \mu$). L'errore
+standard esatto di Poisson per un tasso $\hat{\lambda} = n/N$ è quindi
+$\text{SE}_{\text{Poisson}}(\hat{\lambda}) = \sqrt{n}/N$, proporzionale alla scarsità reale
+degli eventi e non compresso artificialmente dai non-eventi.
+
+Per evitare qualsiasi ipotesi di simmetria gaussiana, Garwood \cite{garwood1936} costruisce
+l'intervallo di confidenza esatto al $95\%$ ($\alpha = 0{,}05$) mappando i conteggi di Poisson
+sui quantili della distribuzione chi-quadrato ($\chi^2$):
+\begin{equation}
+\begin{aligned}
+L_G(n) &= \tfrac{1}{2}\,\chi^2(2n,\, \alpha/2), \\
+U_G(n) &= \tfrac{1}{2}\,\chi^2\bigl(2(n+1),\, 1-\alpha/2\bigr),
+\end{aligned}
+\label{eq:garwood_ic}
+\end{equation}
+con $\text{IC}_{\text{Garwood}}(n) = [L_G(n),\, U_G(n)]$. L'uso di $2n$ e $2(n+1)$ gradi di
+libertà rispetta il vincolo di positività allo zero ($L_G(n) > 0$ per ogni $n \ge 1$) e modella
+dinamicamente l'asimmetria a destra dei piccoli conteggi, convergendo verso l'intervallo
+simmetrico di Wald solo quando $n$ diventa elevato.
+
+Il passo metodologico introdotto da Roccetti \cite{roccetti2026} consiste nel riutilizzare il
+limite inferiore esatto di Garwood non come semplice bordo descrittivo, ma come \emph{soglia di
+resistenza} (benchmark nullo $H_0 = L_G(n)/N$) in uno stress test attivo calcolato con l'errore
+standard esatto di Poisson. Scrivendo l'indice in scala di tassi ($\hat{\lambda} = n/N$), il
+denominatore $N$ si cancella esattamente:
+\begin{equation}
+\begin{aligned}
+Z_R(n) &= \frac{\hat{\lambda} - L_G(n)/N}{\text{SE}_{\text{Poisson}}(\hat{\lambda})}
+= \frac{n/N - \tfrac{1}{2}\chi^2(2n,\,\alpha/2)/N}{\sqrt{n}/N} \\
+&= \frac{n - \tfrac{1}{2}\chi^2(2n,\,\alpha/2)}{\sqrt{n}}.
+\end{aligned}
+\label{eq:zr}
+\end{equation}
+Grazie a questa cancellazione algebrica, $Z_R(n)$ dipende \emph{unicamente dal conteggio grezzo
+osservato $n$}: l'indice è completamente invariante rispetto alla dimensione $N$ del database e
+neutralizza l'inflazione di significatività dovuta alla scala dei grandi archivi.
+
+Come chiarito esplicitamente da Roccetti, l'indice $Z_R(n)$ non sostituisce un test di ipotesi
+frequentista tradizionale, ma agisce come \emph{indice descrittivo standardizzato di distanza
+strutturale} (\emph{``a standardized descriptive index of structural distance''}) che misura
+quanti errori standard di Poisson separano la stima osservata dal suo estremo inferiore esatto di
+incertezza. Al crescere di $n$, per gli sviluppi asintotici del quantile $\chi^2$, $Z_R(n)$
+cresce monotonicamente e converge in modo naturale al riferimento normale $1{,}96$ per
+$\alpha = 0{,}05$. Valori vicini a $1{,}96$ indicano quindi conteggi strutturalmente solidi e
+ormai prossimi al regime gaussiano. Valori sensibilmente più bassi segnalano invece stime che
+poggiano su una base numerica esigua, dove l'incertezza intrinseca degli eventi rari resta
+elevata.
+
+\subsection{Limiti metodologici principali}
+
+\textbf{(1)} la soglia di soppressione SSA sottostima leggermente la diversità storica USA; inoltre
+il dataset SSA registra richieste di Social Security Number, non nascite: per i nati prima
+del 1937 (anno di avvio delle assegnazioni) compaiono solo le persone sopravvissute fino a richiedere
+un numero da adulte. Rispetto alle nascite ufficiali registrate dal National Center for Health
+Statistics (NCHS, l'ufficio statistico dei CDC) manca oltre la metà dei nati fino al 1915 e
+ancora il 10-15\% intorno al 1935, mentre dal 1955 il divario si stabilizza al 2-8\% (soglia di
+soppressione e nati senza SSN). La selezione non è casuale: il Social Security Act del 1935
+escludeva i lavoratori agricoli e domestici, categorie in cui era concentrata gran parte della
+popolazione afroamericana del Sud. Si tratta di una popolazione con tradizioni e pratiche di
+scelta del nome in parte distinte, la cui diversità onomastica risulta quindi sottorappresentata
+nei dati di quegli anni. Le stime pre-1937 vanno quindi lette come indicative;
+restringendo il test di Mann-Kendall al periodo 1937-2025 il trend di deconcentrazione resta
+comunque fortemente significativo, e anzi più netto (quota primi 10: $\tau = -0{,}95$ maschi,
+$-0{,}78$ femmine, $p < 10^{-26}$). Le analisi comparative USA-Italia, l'Event Study e RQ3
+(1999-2024) non sono interessate dal problema; \\
+\textbf{(2)} la copertura ISTAT variabile per anno non distorce la quota di concentrazione ma limita
+l'entropia italiana al 2022-2024; \\
+\textbf{(3)} il servizio ISTAT usato non è un'API pubblicamente
+documentata, meno stabile nel tempo di un formato ufficiale, anche se i dati grezzi sono comunque
+conservati in repository per garantire riproducibilità; \\
+\textbf{(4)} il confronto USA/Italia è
+limitato alla finestra 1999-2024; \\
+\textbf{(5)} il legame tra un picco/crollo e un evento culturale
+resta correlazionale, non causale in senso stretto; \\
+\textbf{(6)} il controllo di robustezza geografica
+ha copertura disomogenea tra i casi (da 7 a 51 stati con dati sufficienti a seconda del nome), un rischio di
+survivorship bias sui casi a $n$ più basso che viene quantificato in modo indipendente tramite
+l'indice $Z_R$ di Garwood--Roccetti (Sezione~\ref{sec:risultati_garwood}).
+
+\section{Risultati}
+\label{sec:risultati}
+
+\subsection{La diversità cresce in entrambi i paesi, ma l'Italia resta indietro}
+
+Partiamo dal dato più semplice da enunciare. Negli Stati Uniti, la quota di nascite maschili coperta
+dai primi 10 nomi è passata da circa il 44\% nel 1880 a circa l'8\% nel 2025: un crollo di oltre
+cinque volte in 145 anni, monotono e statisticamente solidissimo (Mann-Kendall, $p < 0{,}001$ su tutte
+le 18 combinazioni testate tra metriche, sessi e finestre temporali). Poiché le generazioni
+nate prima del 1937 sono registrate solo retrospettivamente (si veda il limite (1)), il dato del
+1880 va letto come indicativo: partendo dal 1937, primo anno di registrazione piena, la quota
+scende comunque dal 34\% all'8\%.
+
+Sulla finestra comparabile 1999-2024 (Fig.~\ref{fig:us_italy_comparison}), l'Italia parte più
+concentrata degli Stati Uniti e resta più concentrata per tutti i 26 anni osservati, sia guardando ai
+primi 10 sia ai primi 50 nomi: il test di Wilcoxon a coppie appaiate è fortemente significativo a
+entrambe le soglie ($p = 2{,}98 \times 10^{-8}$, statistica pari a 0 su 26 confronti in tutti e
+quattro i casi sesso/soglia). \\
+Detto in altri termini: non c'è stato un solo anno, in un quarto di
+secolo, in cui l'Italia sia stata meno concentrata degli USA, indipendentemente da quanti nomi si
+contano.
+
+L'analisi quantitativa evidenzia inoltre una marcata asimmetria strutturale tra i sessi in entrambi i
+contesti nazionali: i nomi femminili risultano stabilmente meno concentrati rispetto a quelli
+maschili. Negli Stati Uniti, la quota primi 50 per le femmine scende dal 58{,}4\% nel 1880 al
+21{,}4\% nel 2025 (pendenza di Sen pari a $-0{,}0022$/anno, $p < 0{,}001$), mentre per i
+maschi la quota scende dal 70{,}3\% al 25{,}0\% (pendenza di Sen pari a
+$-0{,}0022$/anno): il ritmo di lungo periodo è quindi analogo, ma il livello femminile
+resta più basso in ogni anno osservato. Lo stesso divario si ritrova in Italia (quota primi 50 nel
+1999: 56{,}4\% femmine contro 67{,}3\% maschi; nel 2024: 46{,}8\% contro 53{,}3\%). Questa maggiore
+variabilità femminile riflette una minore pressione tradizionale
+all'ereditarietà del nome di famiglia (come la trasmissione del nome del padre o del nonno) ed una maggiore
+permeabilità alle mode culturali emergenti.
+
+Quello che cambia, ed è più interessante, è la \emph{velocità} con cui il divario tra i due paesi si muove,
+dove l'analisi di robustezza sulle soglie di concentrazione (Top-10 vs Top-50 vs Top-100) rivela una
+sfumatura cruciale. \\
+Per i nomi femminili il quadro è coerente a entrambe le soglie: l'Italia diversifica significativamente
+più in fretta degli USA (pendenza di Sen primi 10: $-0{,}0033$/anno contro $-0{,}0011$/anno degli USA;
+primi 50: $-0{,}0041$/anno contro $-0{,}0028$/anno; intervalli \textbf{non} sovrapposti in entrambi i casi,
+serie differenza con trend crescente significativo sia a primi 10 ($p = 1{,}6 \times 10^{-5}$)
+sia a primi 50 ($p = 4{,}8 \times 10^{-3}$)): il divario femminile si sta chiudendo, ed è un risultato
+robusto rispetto a quale soglia di concentrazione si usa.
+
+Per i nomi maschili, invece, il risultato dipende dalla soglia scelta. \\
+Ai primi 10 nomi le pendenze di Sen tra i due paesi sono statisticamente indistinguibili
+(USA $-0{,}0020$/anno, Italia $-0{,}0023$/anno, intervalli sovrapposti, serie differenza senza trend
+significativo, $p = 0{,}078$): il divario appare stabile nei primissimi posti della classifica. \\
+Ai primi 50 nomi, però, gli Stati Uniti diversificano significativamente più in fretta dell'Italia
+(USA $-0{,}0064$/anno contro Italia $-0{,}0055$/anno, intervalli \textbf{non} sovrapposti, serie
+differenza con trend decrescente significativo, $p = 5{,}0 \times 10^{-7}$): a questa soglia il divario
+maschile starebbe leggermente allargandosi. \\
+Questa differenza suggerisce che, sebbene le famiglie tradizionali in entrambi i paesi mantengano modelli
+di concentrazione simili nei primissimi posti della classifica maschile, la popolazione americana
+diversifica le proprie scelte nella ``pancia'' della distribuzione (Top-50) molto più velocemente di quella
+italiana. Il risultato femminile è quindi robusto alla soglia, mentre quello maschile evidenzia una
+differente dinamica di posizione in classifica.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_us_italy_top50_comparison.png}
+\caption{Concentrazione dei nomi: USA vs Italia, 1999-2024 (quota primi 50).}
+\label{fig:us_italy_comparison}
+\end{figure}
+
+\subsection{I due paesi si stanno anche avvicinando tra loro}
+
+Questa è, probabilmente, la scoperta più interessante di tutta la parte ``backbone'' del lavoro, e in
+un certo senso risponde a una domanda diversa dalla precedente: non ``quanto è concentrato ciascun
+paese'' ma ``quanto USA e Italia scelgono \emph{gli stessi} nomi.'' Misurando la similarità coseno tra
+le distribuzioni complete di nomi dei due paesi, anno per anno e per sesso
+(Fig.~\ref{fig:convergence}), il trend è netto e statisticamente fortissimo per entrambi i sessi:
+per i maschi la similarità triplica quasi (da 0,066 a 0,176 tra il 1999 e il 2024, $p = 2{,}4 \times
+10^{-12}$, $\tau$ di Kendall pari a 0,98, quasi perfettamente monotono), per le femmine più che
+raddoppia (da 0,119 a 0,302, $p = 2{,}8 \times 10^{-11}$). \\
+Un esempio concreto è il seguente: Liam e Noah, entrambi assenti dalla top-30 italiana nel 1999, ci sono entrati stabilmente
+entro il 2024. Nomi di chiara origine anglo-americana che attraversano il confine culturale.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_us_italy_convergence.png}
+\caption{Convergenza dei nomi USA-Italia, 1999-2024: similarità coseno (sopra) e sovrapposizione primi 100 (sotto).}
+\label{fig:convergence}
+\end{figure}
+
+\subsection{Event Study Confermativo sugli Impatti Mediatici (RQ2)}
+
+Per superare l'approccio puramente esplorativo e prevenire obiezioni di \emph{HARKing} (ipotesi fatte a posteriori), l'analisi di RQ2 è stata condotta tramite un
+\textbf{Event Study quantitativo confermativo su un campione complessivo di $N = 152$ eventi mediatici oggettivamente documentati}
+tra il 1999 e il 2024 (estratti da archivi ufficiali Box Office Mojo, Cinetel, Billboard Hot 100,
+FIMI Top of the Music, Auditel, FIFA e Lega Serie A).
+
+Per ciascun nome esposto, l'algoritmo ha calcolato la variazione relativa della frequenza pre-post evento
+e la ha confrontata con la variazione \emph{mediana} di tutti i nomi di controllo non esposti dello stesso
+sesso e paese con frequenza pre-evento entro il ${\pm}35\%$ di quella del nome esposto
+(metodo \emph{Difference-in-Differences}, DiD).
+
+Come sintetizzato nella Tabella~\ref{tab:event_study_summary} e visibile nella
+Fig.~\ref{fig:event_study_categories}, l'esito complessivo dell'Event Study conferma un impatto causale
+delle esposizioni mediatiche di massa su scala globale (test di Wilcoxon per ranghi con segno complessivo:
+$W = 2761{,}5, p = 1{,}97 \times 10^{-8}$).
+
+\input{tables_tex/table18.tex}
+
+L'analisi comparativa tra categorie mediatiche rivela tuttavia una netta differenza sociologica:
+
+\begin{enumerate}
+    \item \textbf{Cinema \& Serie TV ($N=71$)}: I personaggi della finzione cinematografica e televisiva
+    (es. \emph{Elsa}, \emph{Khaleesi}, \emph{Katniss}, \emph{Rey}, \emph{Sole}, \emph{Chanel})
+    producono uno shock culturale massivo, con un impatto netto medio DiD del \textbf{$+232{,}1\%$}
+    rispetto ai controlli ($p = 6{,}35 \times 10^{-5}$, altamente significativo).
+    \item \textbf{Musica \& Pop Culture ($N=46$)}: Le icone della musica pop e i protagonisti dello
+    spettacolo (es. \emph{Aaliyah}, \emph{Kesha}, \emph{Elodie}, \emph{Soleil}, \emph{Blanco})
+    generano un impatto netto medio DiD del \textbf{$+263{,}3\%$} rispetto ai controlli
+    ($p = 1{,}26 \times 10^{-4}$, altamente significativo).
+    \item \textbf{Sport ($N=35$)}: I campioni sportivi (es. vincitori dei Mondiali di calcio o campioni NBA)
+    registrano un impatto netto medio DiD del $+79{,}2\%$, ma il test statistico aggregato mostra
+    che l'effetto \textbf{non è statisticamente significativo sull'intera popolazione} ($p = 0{,}093$).
+\end{enumerate}
+
+Per verificare l'ipotesi di adozione strutturale permanente ($H_{2b}$), l'analisi dell'Event Study è
+stata condotta lungo un orizzonte temporale post-evento di 5 anni ($t+1, t+3, t+5$). Per la finzione
+cinematografica e televisiva, l'effetto netto DiD si mantiene elevato e statisticamente significativo
+anche a 5 anni dalla prima esposizione (a $t+3$: media $+271{,}2\%$, mediana $+15{,}7\%$, $p = 6{,}54 \times 10^{-5}$;
+a $t+5$: media $+367{,}4\%$, mediana $+15{,}3\%$, $p = 1{,}56 \times 10^{-3}$), evidenziando
+un'assimilazione culturale duratura che va oltre l'effetto novità. Per la musica pop l'effetto rimane
+significativo a 3 anni (media $+245{,}1\%$, mediana $+13{,}3\%$, $p = 0{,}013$), per poi perdere
+significatività statistica a 5 anni (media $+200{,}0\%$, mediana $+14{,}3\%$, $p = 0{,}091$).
+Al contrario, per la categoria dello sport l'effetto non risulta significativo già a 3 anni dall'evento
+(mediana $-1{,}2\%$, media $+94{,}7\%$ trainata da pochi casi isolati, $p = 0{,}517$; a $t+5$: mediana
+$-2{,}2\%$, $p = 0{,}920$), riassorbendosi verso la linea di base dei controlli appaiati.
+
+Questa tripartizione suggerisce una differenza sociologica interessante tra categorie:
+i personaggi della \textbf{finzione narrativa} e i \textbf{miti della musica} sono associati a un
+impatto molto più marcato e diffuso rispetto alle imprese degli atleti, che generano ammirazione
+momentanea ma raramente si traducono in un cambiamento generalizzato delle scelte anagrafiche.
+Un'ipotesi di lettura plausibile è che i personaggi fittizi offrano ai genitori un veicolo
+più diretto per esprimere desideri di unicità.
+Restiamo tuttavia nel campo dell'interpretazione, non di una conclusione causale sui meccanismi
+psicologici individuali.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig7_event_study_categories.png}
+\caption{Confronto quantitativo dell'Event Study per categoria mediatica:
+distribuzione dell'impatto netto DiD (sinistra) e impatto medio (destra).}
+\label{fig:event_study_categories}
+\end{figure*}
+
+\subsection{Tredici storie di picchi ed il roster esplorativo supplementare}
+
+Accanto all'Event Study confermativo, l'analisi esplorativa meccanica
+(Tabella~\ref{tab:positive_spikes} e roster supplementare) e la ricerca sul campo hanno confermato
+storie emblematiche sia in USA che in Italia.
+
+Tra i casi statunitensi più eclatanti: da Shirley Temple (1935) a Tammy
+(\emph{Tammy and the Bachelor}, 1957, passato da 255 a quasi 10.000 nascite), fino a Nevaeh
+(``heaven'' letto al contrario, esploso dopo un'apparizione su MTV nel 2000).
+
+Sul lato italiano spiccano: \textbf{Karol}, aumentato di 78 volte nel 2005
+(in coincidenza con la morte di Papa Giovanni Paolo II, Karol Wojtyła, e la trasmissione della fiction TV
+a lui dedicata); \textbf{Adele}, che mostra il ritardo temporale di recepimento culturale tra USA (2011) e
+Italia (2012); \textbf{Elodie} (Sanremo 2017); \textbf{Soleil} (\emph{Grande Fratello Vip} 2021); e
+\textbf{Chanel} (2007, nascita della figlia di Totti e Blasi abbinata al fascino del brand).
+
+\input{tables_tex/table20.tex}
+
+\subsection{L'effetto opposto: i crolli a seguito di eventi negativi}
+
+Meno raccontata in letteratura, ma altrettanto interessante, è la domanda opposta: un evento
+\emph{negativo} può far crollare l'uso di un nome? La risposta, sui quattro casi che abbiamo
+verificato (Tabella~\ref{tab:negative_spikes}), è sì, e in modo piuttosto drammatico. Il caso più
+eclatante è \textbf{Hillary/Hilary}: negli Stati Uniti, 1992 è l'ultimo anno ``normale'' per il nome;
+nel 1993, l'anno in cui Hillary Clinton diventa First Lady e si trova immediatamente al centro di una
+battaglia politica polarizzante sulla riforma sanitaria, l'uso del nome crolla del 58\% in dodici
+mesi, per poi perdere il 90\% complessivo entro il 1999, uno dei cali più ripidi mai registrati nei
+dati SSA. \\
+\textbf{Kobe} crolla nel 2003-2004, in coincidenza con l'accusa di aggressione sessuale
+contro Kobe Bryant. \\
+\textbf{Alexa} inizia un declino marcato dal 2015, il cosiddetto ``effetto
+Alexa'': da quando Amazon ha lanciato l'assistente vocale Echo, sempre più genitori evitano il nome
+per non associare la propria figlia a un dispositivo che ``obbedisce a comando.''
+
+Sul lato italiano, il caso verificato è \textbf{Erica}, che dimezza il proprio uso tra il 1999 e il
+2002 (863 nascite nel 1999, 416 nel 2002). \\
+La tempistica coincide in modo preciso con il delitto di
+Novi Ligure: nel febbraio 2001 il duplice omicidio commesso da Erika De Nardo diventa uno dei casi di cronaca nera più seguiti degli anni 2000 in Italia, con il processo che
+tiene banco sui media fino alla sentenza d'appello di maggio 2002, esattamente il periodo in cui il
+calo del nome si aggrava ulteriormente. \\
+Un secondo candidato italiano, Enrica (nome foneticamente
+vicino a Erica), è stato considerato ma scartato: il suo declino prosegue in modo lineare ben oltre il
+2002, più coerente con un lento tramonto di moda già in corso che con un effetto puntuale.
+
+\input{tables_tex/table16.tex}
+
+\subsection{Un controllo di realtà: gli stati sono tutti d'accordo?}
+
+Per i casi-studio più solidi (sei positivi, tre negativi, tutti americani poiché non esistono dati
+regionali italiani comparabili), abbiamo verificato se il salto o il crollo osservato a livello
+nazionale fosse effettivamente diffuso su tutto il paese, o concentrato in poche zone
+(Fig.~\ref{fig:state_concentration}, Tabella~\ref{tab:state_concentration}). La logica è semplice:
+un vero evento mediatico nazionale dovrebbe muovere la maggior parte degli stati nella stessa
+direzione; un effetto concentrato in uno o due stati soli sarebbe un campanello d'allarme per una
+causa regionale o, peggio, per una coincidenza statistica. \\
+Sette casi su nove superano il 90\% di
+stati concordanti (Jaime al 100\%, Kobe e Alexa al 97\%), il che ci dà una certa fiducia che questi non
+siano artefatti isolati. \\
+Le due eccezioni sono interessanti di per sé: Jaslene (79\%) è compatibile
+con un'adozione inizialmente più forte nelle aree a maggiore presenza ispanica, coerente con il fatto
+che fu la prima vincitrice ispanica del programma; Hillary (74\%) è compatibile con una polarizzazione
+politica che, ragionevolmente, non ha colpito ogni stato allo stesso modo.
+
+Va segnalato un limite di questo controllo, evidenziato in Fig.~\ref{fig:state_concentration}: un
+nome quasi inutilizzato a livello nazionale prima del suo evento (Nevaeh, $n=7$ stati; Devante,
+$n=11$ stati) supera la soglia minima di dati solo negli stati con abbastanza nascite da produrre un
+conteggio non rumoroso, ed è plausibile che questi siano proprio gli stati dove l'effetto emerge più
+nitidamente. \\
+Il 100\% di concordanza su un campione così piccolo va quindi letto con più cautela del
+100\% di Jaime, basato su 45 stati: non è una prova che il risultato sia falso, ma un campanello
+d'allarme sul fatto che il campione di stati disponibili potrebbe non essere rappresentativo.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig8_state_concentration.png}
+\caption{Quota di stati concordanti con l'effetto nazionale, per caso-studio.}
+\label{fig:state_concentration}
+\end{figure}
+
+\input{tables_tex/table15.tex}
+
+\subsection{Le storie in comune tra i due paesi}
+
+Infine, quattro casi che permettono un confronto diretto tra USA e Italia sullo stesso evento.
+\textbf{Celine Dion} è forse il più istruttivo: la sua diagnosi
+(annunciata a dicembre 2022) e il documentario che ne è seguito (giugno 2024) hanno prodotto una
+crescita graduale del nome negli USA (da 614 a 1.466 nascite tra il 2018 e il 2025) ma un'impennata
+molto più marcata in Italia (fino a 6 volte il livello di base): stessa causa, magnitudine molto
+diversa, probabilmente perché il nome partiva da una base molto più piccola in Italia. \\
+\textbf{Elsa}, dopo \emph{Frozen}, è reale in entrambi i paesi ma arriva in Italia con circa un anno di
+ritardo (il film uscì lì a dicembre 2013) e con un'ampiezza molto più contenuta. \\
+\textbf{Khaleesi}
+resta invece un fenomeno puramente americano: non compare mai nei dati italiani catturati, nemmeno
+negli anni a copertura completa. \\
+\textbf{Isabella}, dopo \emph{Twilight}, è il caso più ambiguo: cresce
+in entrambi i paesi, ma in Italia la crescita comincia \emph{prima} dell'uscita della saga e prosegue
+senza scosse anche dopo, probabilmente perché Isabella è già un nome classico italiano, e quindi le
+due curve, per quanto visivamente simili, raccontano storie causali diverse.
+
+\subsection{Una tabella esaustiva, non solo i casi scelti a mano}
+
+Per non dare l'impressione di aver scelto solo gli esempi più belli da raccontare, abbiamo anche
+generato una tabella puramente meccanica di ogni nome/anno che supera una soglia di crescita fissata a
+priori (USA: rapporto ${\geq}6\times$ e conteggio finale ${\geq}2.000$; Italia: rapporto
+${\geq}2{,}5\times$ e conteggio ${\geq}150$), per un totale di 87 righe (48 USA, 39 Italia), senza
+alcuna selezione manuale. \\
+Le tredici storie curate qui sopra sono un sottoinsieme di questa base più ampia,
+non un'eccezione ad essa.
+
+\subsection{Validazione strutturale sui conteggi rari (RQ2 ed Event Study): test di Garwood--Roccetti}
+\label{sec:risultati_garwood}
+
+Per sottoporre a verifica rigorosa la solidità numerica dei conteggi rari che sorreggono RQ2 e
+l'Event Study, applichiamo la metodologia esatta introdotta nella Sezione~\ref{sec:metodologia_garwood}
+(equazioni \eqref{eq:wald}--\eqref{eq:zr}) a entrambi i sottoinsiemi.
+
+\textbf{1) Applicazione alle 17 storie di picco/crollo (RQ2).} Per ciascuno dei 13 salti positivi
+(Tabella~\ref{tab:positive_spikes}) e delle 4 flessioni verificate (Tabella~\ref{tab:negative_spikes}),
+abbiamo calcolato $Z_R$ sul conteggio grezzo pre-evento e post-evento (baseline e picco), usando i
+conteggi reali incrociati con \texttt{us\_names\_long.csv} e \texttt{istat\_contanomi\_full.csv}
+(Tabella~\ref{tab:garwood_rq2}).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Distanza strutturale $Z_R$ pre/post-evento per le 17 storie di picco/crollo (RQ2)}
+\label{tab:garwood_rq2}
+\begin{tabular}{l l r r c c}
+\toprule
+\textbf{nome} & \textbf{paese} & \textbf{$n_{pre}$} & \textbf{$n_{post}$} & \textbf{$Z_R$ pre} & \textbf{$Z_R$ post} \\
+\midrule
+Shirley  & USA     & 14.476 & 42.366 & 1,952 & 1,955 \\
+Tammy    & USA     & 193    & 4.365  & 1,891 & 1,946 \\
+Nakia    & USA     & 7      & 1.135  & 1,582 & 1,932 \\
+Jaime    & USA     & 259    & 7.838  & 1,900 & 1,949 \\
+Devante  & USA     & 10     & 131    & 1,646 & 1,876 \\
+Mariah   & USA     & 423    & 1.103  & 1,914 & 1,931 \\
+Nevaeh   & USA     & 8      & 1.199  & 1,607 & 1,932 \\
+Jaslene  & USA     & 6      & 501    & 1,551 & 1,917 \\
+Karol    & Italia  & 2      & 156    & 1,243 & 1,883 \\
+Chanel   & Italia  & 8      & 63     & 1,607 & 1,838 \\
+Adele    & Italia  & 449    & 1.075  & 1,915 & 1,931 \\
+Elodie   & Italia  & 13     & 135    & 1,686 & 1,877 \\
+Soleil   & Italia  & 98     & 474    & 1,863 & 1,916 \\
+Hillary  & USA     & 2.520  & 1.064  & 1,941 & 1,931 \\
+Kobe     & USA     & 1.392  & 625    & 1,934 & 1,922 \\
+Alexa    & USA     & 2.002  & 708    & 1,939 & 1,924 \\
+Erica    & Italia  & 863    & 416    & 1,928 & 1,913 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+I casi con baseline pre-evento più esiguo (\emph{Karol} $n=2$, \emph{Nakia} $n=7$, \emph{Jaslene}
+$n=6$, \emph{Chanel} $n=8$, \emph{Nevaeh} $n=8$, \emph{Devante} $n=10$) mostrano i valori di $Z_R$
+più distanti dal riferimento asintotico sul lato ``baseline'' ($1{,}24$--$1{,}65$): sono cioè i
+conteggi la cui stima di partenza è strutturalmente meno solida, coerentemente col fatto che i loro
+rapporti di crescita più spettacolari (es. \emph{Nevaeh} $150\times$, \emph{Jaslene} $100\times$,
+\emph{Karol} $78\times$) nascono da un conteggio iniziale a singola/doppia cifra, in linea con
+l'avvertenza già formulata sul rischio di survivorship bias per i casi a bassa numerosità. I conteggi
+post-evento sono invece quasi tutti molto più vicini al riferimento ($1{,}84$--$1{,}96$), incluso
+quando il valore assoluto resta contenuto (\emph{Chanel} $n=63 \to 1{,}838$): l'evento, una volta
+avvenuto, tende a essere misurato su una base numerica più solida anche quando è partito da un
+baseline fragile. I quattro casi di flessione (\emph{Hillary}, \emph{Kobe}, \emph{Alexa},
+\emph{Erica}) mostrano valori pre e post entrambi ravvicinati al riferimento ($1{,}91$--$1{,}94$),
+partendo da conteggi già nell'ordine delle centinaia o migliaia.
+
+\textbf{2) Applicazione all'Event Study confermativo ($N=152$).} Per ciascuno dei 152 eventi
+mediatici, $Z_R$ è stato calcolato sulla somma dei conteggi grezzi nella finestra post-evento
+(fino a 2 anni), la stessa finestra usata per il calcolo della frequenza post-evento in
+Tabella~\ref{tab:event_study_summary} (risultati riassunti in Tabella~\ref{tab:garwood_eventstudy}).
+
+% Tabelle Event Study affiancate in un unico float a piena larghezza
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\caption{Distanza strutturale $Z_R$ (post-evento) per categoria, Event Study $N=152$}
+\label{tab:garwood_eventstudy}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l r r r r r}
+\toprule
+\textbf{categoria} & \textbf{$N$} & \textbf{$Z_R$ min} & \textbf{mediana} & \textbf{$Z_R$ max} & \textbf{med. $n_{post}$} \\
+\midrule
+Cinema \& Serie TV      & 71  & 1,455 & 1,935 & 1,956 & 1.483 \\
+Musica \& Pop Culture   & 46  & 1,696 & 1,929 & 1,955 & 956   \\
+Sport                   & 35  & 1,375 & 1,935 & 1,953 & 1.440 \\
+\midrule
+\textbf{Totale}         & \textbf{152} & \textbf{1,375} & \textbf{1,933} & \textbf{1,956} & \textbf{1.330} \\
+\bottomrule
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\caption{Le otto storie dell'Event Study con $Z_R$ (post-evento) più distante dal riferimento asintotico}
+\label{tab:garwood_eventstudy_fragili}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l r r r}
+\toprule
+\textbf{nome} & \textbf{categoria} & \textbf{paese} & \textbf{$n_{pre}$} & \textbf{$n_{post}$} & \textbf{$Z_R$} \\
+\midrule
+Lautaro & Sport                 & IT & 4   & 3  & 1,375 \\
+Harry   & Cinema \& Serie TV    & IT & 3   & 4  & 1,455 \\
+Nemo    & Cinema \& Serie TV    & US & 6   & 5  & 1,510 \\
+Dwyane  & Sport                 & US & 10  & 8  & 1,607 \\
+Andriy  & Sport                 & IT & 4   & 13 & 1,686 \\
+Cher    & Musica \& Pop Culture & US & 20  & 14 & 1,696 \\
+Woody   & Cinema \& Serie TV    & US & 17  & 18 & 1,728 \\
+Arisa   & Musica \& Pop Culture & IT & 17  & 19 & 1,735 \\
+\bottomrule
+\end{tabular}}
+\end{minipage}
+\end{table*}
+
+Le otto storie strutturalmente più distanti dal riferimento asintotico ($Z_R$ più basso, quelle
+il cui impatto netto DiD in Tabella~\ref{tab:event_study_summary} poggia sul conteggio grezzo
+post-evento più esiguo) sono riportate in Tabella~\ref{tab:garwood_eventstudy_fragili}.
+
+La stragrande maggioranza dei 152 eventi (mediana $Z_R = 1{,}933$, coerente in tutte e tre le
+categorie) poggia su conteggi post-evento vicini al riferimento asintotico, cioè strutturalmente
+solidi. Una minoranza di code (meno di 10 eventi su 152) mostra conteggi post-evento a una o due
+cifre basse, dove la distanza dal riferimento è maggiore: un'informazione complementare, non
+contraddittoria, rispetto al test di Wilcoxon riportato in precedenza: quest'ultimo valuta se
+l'effetto (variazione percentuale rispetto ai controlli) è sistematico sull'insieme dei 152
+eventi, mentre $Z_R$ valuta quanto il conteggio grezzo di ciascun singolo evento sia
+strutturalmente solido come base per quella stima. Il caso ``Lautaro, IT, 2024'' ($n_{post}=3$,
+legato anche alla chiusura della finestra ISTAT al 2024) risulta il più esposto in assoluto nella
+coda inferiore.
+
+\subsection{Divergenza nei Ruoli di Genere Anagrafici: Nomi Gender-Neutral (RQ3)}
+\label{sec:rq3}
+
+La terza domanda di ricerca (RQ3) analizza se il processo di individualizzazione e l'evoluzione
+delle norme di genere abbiano portato ad un aumento dei \textbf{nomi gender-neutral (unissex)},
+ovvero attribuiti sia a nati maschi che femmine ($0{,}10 \le p_F \le 0{,}90$).
+
+Come sintetizzato nella Tabella~\ref{tab:gender_neutral} e nella Fig.~\ref{fig:gender_neutral},
+si osserva una drastica divergenza strutturale tra i due paesi:
+
+\begin{enumerate}
+    \item \textbf{Stati Uniti (USA)}: La quota di nascite con nomi neutri rispetto al sesso è
+    cresciuta dal \textbf{$7{,}31\%$} nel 1999 all'\textbf{$8{,}81\%$} nel 2024
+    (test di Mann-Kendall: $\tau = 0{,}526, p = 1{,}79 \times 10^{-4}$, altamente significativo).
+    Nomi come \emph{Avery}, \emph{Riley}, \emph{Jordan}, \emph{Charlie}, \emph{Taylor}, \emph{Peyton},
+    \emph{Morgan} e \emph{Quinn} sono entrati stabilmente nell'uso comune.
+    \item \textbf{Italia (IT)}: La quota di nascite con nomi unissex rimane estremamente limitata,
+    passando da uno \textbf{$0{,}06\%$} nel 1999 allo \textbf{$0{,}22\%$} nel 2024 (test di
+    Mann-Kendall: $\tau = 0{,}031, p = 0{,}842$, non significativo).
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Nomi Gender-Neutral / Unissex, USA vs Italia, 1999-2024 (RQ3)}
+\label{tab:gender_neutral}
+\begin{tabular}{l c c c c c c l}
+\toprule
+\textbf{Paese} & \textbf{Finestra} & \textbf{Quota 1999 (\%)} & \textbf{Quota 2024 (\%)} & \textbf{Trend MK} & \textbf{$\tau$ di Kendall} & \textbf{$p$-value} & \textbf{Esito Statistico} \\
+\midrule
+Stati Uniti (USA) & 1999-2024 & 7,31\% & 8,81\% & increasing & 0,526 & $1{,}79\times 10^{-4}$ & Crescita significativa ($p < 0{,}001$) \\
+Italia (IT) & 1999-2024 & 0,06\% & 0,22\% & no trend & 0,031 & $8{,}42\times 10^{-1}$ & Stabile / controllato \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig9_gender_neutral.png}
+\caption{Evoluzione dei nomi Gender-Neutral (Unissex) 1999-2024: quota di nascite totali (sinistra) e conteggio nomi unissex distinti (destra).}
+\label{fig:gender_neutral}
+\end{figure*}
+
+Questa drastica divergenza tra l'incremento dei nomi gender-neutral negli Stati Uniti
+($7{,}31\% \to 8{,}81\%$) e la loro sostanziale assenza in Italia ($<0{,}22\%$) affonda le sue radici
+probabilmente in due fattori strutturali: la morfologia linguistica e l'architettura giuridico-normativa.
+
+Dal punto di vista linguistico, la lingua italiana possiede una struttura flessiva con forte marcatura
+di genere fonetico, in cui la desinenza in \emph{-o} identifica quasi univocamente la maschilità e quella
+in \emph{-a} la femminilità (con pochissime eccezioni tradizionali come Andrea o Elia). Al contrario,
+la lingua inglese presenta una struttura fonetica non flessiva che facilita l'attribuzione di nomi neutri
+o l'adozione di cognomi storici come primi nomi (\emph{Avery}, \emph{Riley}, \emph{Jordan}, \emph{Peyton},
+\emph{Quinn}).
+
+Dal punto di vista normativo, l'ordinamento giuridico italiano ha storicamente esercitato un controllo
+rigido attraverso l'Art. 35 del DPR 396/2000, il quale stabiliva tassativamente che il nome imposto
+al bambino dovesse corrispondere al sesso biologico indicato nell'atto di nascita. Sebbene sentenze
+recenti abbiano progressivamente attenuato questo vincolo (consentendo ad esempio l'attribuzione del nome
+Andrea alle femmine), la persistenza delle prassi anagrafiche e la sensibilità culturale tradizionale
+hanno mantenuto l'onomastica italiana ancorata ad una rigorosa binarietà di genere.
+
+\section{Discussione Finale}
+\label{sec:discussione}
+
+Il quadro che emerge da questo lavoro racconta una storia coerente attraverso le tre domande
+di ricerca (diversità di lungo periodo RQ1, impatti mediatici RQ2, ed evoluzione delle norme di genere RQ3). \\
+In tutti e tre i casi, il filo conduttore è lo stesso: la scelta del nome di un figlio, per quanto intima,
+resta sistematicamente esposta a forze culturali che vanno ben oltre il singolo nucleo familiare,
+tra cui grandi cambiamenti generazionali di valori (la diversificazione di lungo periodo, coerente con la
+tesi di Twenge et al. sull'aumento dell'individualismo), la globalizzazione dei media
+(la convergenza USA-Italia, con nomi anglo-americani come Liam e Noah che attraversano l'Atlantico),
+l'impatto causale della finzione narrativa e della musica pop, ed il superamento progressivo dei ruoli
+tradizionali di genere negli USA rispetto all'Italia (RQ3).
+
+Prima di proseguire con l'interpretazione, vale la pena chiarire un punto concettuale: le metriche di
+concentrazione e diversificazione usate in questo lavoro fungono da proxy quantitativo per
+l'individualizzazione, intesa come processo sociologico di frammentazione delle scelte di consumo
+culturale, non come misura psicologica diretta o giudizio morale sul livello di individualismo dei
+genitori. \\
+Un genitore può scegliere un nome raro per motivi che nulla hanno a che fare con la ricerca
+di unicità (una tradizione familiare, un significato religioso, semplicemente il gusto personale), e
+uno comune senza per questo essere più conformista di chi sceglie un nome raro: la statistica osserva
+solo la forma aggregata della distribuzione, non le motivazioni individuali.
+
+Fatta questa premessa, perché l'Italia resta sistematicamente più concentrata degli Stati Uniti? I
+dati di questo lavoro non permettono una risposta causale, ma alcuni fattori plausibili, discussi in
+letteratura per fenomeni simili, meritano di essere menzionati come possibili concause, senza pretesa
+di esaustività. \\
+Il primo è demografico: gli Stati Uniti hanno un tasso di immigrazione storicamente
+molto più alto dell'Italia, e ogni comunità immigrata porta con sé un proprio repertorio di nomi che
+si aggiunge, non sostituisce, quello nativo, allargando meccanicamente il pool di nomi realisticamente
+in uso. \\
+Il secondo è una convenzione culturale specifica: in Italia esiste una tradizione,
+storicamente forte e tuttora diffusa soprattutto fuori dai grandi centri urbani, di dare al
+primogenito il nome di un nonno o di una nonna; questa pratica vincola la scelta a un pool già
+ristretto, quello della generazione precedente, un meccanismo strutturale di concentrazione che non ha
+un equivalente altrettanto diffuso negli Stati Uniti. \\
+Il terzo è l'istruzione: alcuni studi collegano
+un più alto livello di istruzione dei genitori a una maggiore propensione verso nomi meno comuni, come
+segnale di distinzione culturale. Se la composizione per istruzione dei genitori differisce
+sistematicamente tra i due paesi, questo potrebbe contribuire al divario osservato, sebbene i dati
+usati qui non permettano di verificarlo direttamente. \\
+Infine, la globalizzazione dei media, già
+discussa come motore della convergenza USA-Italia, agisce nella direzione opposta rispetto ai primi
+due fattori: nel tempo assottiglia il divario, più visibilmente per i nomi femminili che per quelli
+maschili, come mostrato dal test sulla serie differenza (Sezione~\ref{sec:risultati}). \\
+Nessuno di questi meccanismi è stato testato direttamente in questo lavoro: sono ipotesi di lettura coerenti con i risultati osservati, non conclusioni causali.
+
+Sul piano della robustezza statistica dei risultati di RQ2, l'applicazione dell'\emph{inference
+stress test} di Roccetti \cite{roccetti2026} (Sezione~\ref{sec:risultati_garwood}) conferma un
+quadro pienamente coerente con i limiti discussi in precedenza: su entrambi i sottoinsiemi (i 17
+casi-studio e i 152 eventi dell'Event Study), i conteggi con base numerica più esigua
+(singola/doppia cifra) risultano sistematicamente i più distanti dal riferimento asintotico
+gaussiano, mentre la stragrande maggioranza dei casi --- inclusi quelli con rapporti di crescita
+percentualmente più eclatanti --- poggia su una base numerica sufficientemente solida da
+collocarsi in prossimità del riferimento $1{,}96$. Questo affianca ai controlli di copertura e di
+concordanza geografica una misura esatta e indipendente dal denominatore del database, capace di
+individuare puntualmente i candidati più esposti al rischio di fragilità da bassa numerosità.
+
+\section{Conclusioni}
+
+In questo studio è stata analizzata l'evoluzione dell'onomastica in prospettiva comparata,
+mettendo a confronto l'esperienza degli Stati Uniti (1880--2025) e dell'Italia (1999--2024).
+L'indagine empirica evidenzia come la diversità dei nomi mostri una crescita sistematica di
+lungo periodo in entrambi i paesi, accompagnata da una progressiva riduzione del divario di
+concentrazione nella popolazione femminile e da una convergenza distributiva globale alimentata
+dai flussi culturali transnazionali (RQ1). Al contempo, gli shock mediatici legati alla finzione
+cinematografica e alla musica pop esercitano un impatto causale significativo e duraturo sulle
+scelte anagrafiche, a differenza delle imprese sportive la cui influenza appare più contenuta e
+circoscritta (RQ2). La verifica aggiuntiva mediante l'indice esatto di distanza strutturale
+Garwood--Roccetti conferma che tali segnali non sono artefatti prodotti dalla scala massiva dei
+database nazionali, pur isolando con precisione le poche code a bassa numerosità che richiedono
+cautela interpretativa. Infine, l'analisi dei nomi \emph{gender-neutral} fa emergere una drastica
+divergenza socio-normativa, evidenziando una crescita costante del fenomeno negli Stati Uniti a
+fronte di una sostanziale stabilità su valori marginali in Italia (RQ3). Nel complesso, i risultati
+suggeriscono come le decisioni anagrafiche costituiscano un rilevante indicatore quantitativo per
+misurare l'evoluzione dei valori culturali e l'impatto dei media nelle società contemporanee.
+
+\section*{Repository e riproducibilità}
+
+Codice, dati grezzi ed elaborati, figure e tabelle sono disponibili nel repository del progetto:
+\url{https://github.com/matteraggi/HDS_evolution_of_naming}.
+
+\IEEEtriggeratref{8}
+\begin{thebibliography}{00}
+
+\bibitem{mann1945} H.~B. Mann, ``Nonparametric Tests Against Trend,'' \emph{Econometrica}, vol.~13,
+no.~3, pp.~245--259, 1945. doi: 10.2307/1907187.
+
+\bibitem{kendall1975} M.~G. Kendall, \emph{Rank Correlation Methods}, 4th ed. London: Charles
+Griffin, 1975.
+
+\bibitem{wilcoxon1945} F.~Wilcoxon, ``Individual Comparisons by Ranking Methods,'' \emph{Biometrics
+Bulletin}, vol.~1, no.~6, pp.~80--83, 1945. doi: 10.2307/3001968.
+
+\bibitem{lieberson2000} S.~Lieberson, \emph{A Matter of Taste: How Names, Fashions, and Culture Change}. New Haven: Yale University Press, 2000. ISBN 0-300-08385-8.
+
+\bibitem{lieberson1992} S.~Lieberson and E.~O. Bell, ``Children's First Names: An Empirical Study of
+Social Taste,'' \emph{American Journal of Sociology}, vol.~98, no.~3, pp.~511--554, 1992.
+doi: 10.1086/230048.
+
+\bibitem{twenge2010} J.~M. Twenge, E.~M. Abebe, and W.~K. Campbell, ``Fitting In or Standing Out:
+Trends in American Parents' Choices for Children's Names, 1880-2007,'' \emph{Social Psychological and
+Personality Science}, vol.~1, no.~1, pp.~19--25, 2010. doi: 10.1177/1948550609349515.
+
+\bibitem{twenge2016} J.~M. Twenge, L.~Dawson, and W.~K. Campbell, ``Still Standing Out: Children's
+Names in the United States During the Great Recession and Correlations with Economic Indicators,''
+\emph{Journal of Applied Social Psychology}, vol.~46, pp.~663--670, 2016. doi: 10.1111/jasp.12409.
+
+\bibitem{ogihara2025a} Y.~Ogihara, ``Popularity and Diversity: The Negative Relationship in Baby
+Names in the United Kingdom,'' \emph{F1000Research}, vol.~14, p.~424, 2025.
+doi: 10.12688/f1000research.162476.1.
+
+\bibitem{fan2025} Z.~Fan, V.~Thouzeau, C.~de Dampierre, C.~Chevallier, and N.~Baumard, ``Name
+Uniqueness and the Rise of Individualism in the Western Hemisphere (1500-2000),'' \emph{Current
+Research in Ecological and Social Psychology}, vol.~9, art.~100235, 2025.
+doi: 10.1016/j.cresp.2025.100235.
+
+\bibitem{ons2015} UK Office for National Statistics, T.~Davy and R.~Lewis, ``10 Pop Culture
+Influences on Baby Names: Game of Thrones, Marvel, Frozen and More,'' 17 August 2015. [Online].
+Available: \url{https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/articles/10popcultureinfluencesonbabynamesgameofthronesmarvelfrozenandmore/2015-08-17}
+
+\bibitem{roccetti2026} M.~Roccetti, ``An AI for diseases or a sick AI? The epistemological
+pathology of big data overload and the loss of statistical significance,'' \emph{Frontiers in Artificial
+Intelligence}, vol.~9, p.~1961525, 2026. doi: 10.3389/frai.2026.1961525.
+
+\bibitem{garwood1936} F.~Garwood, ``Fiducial limits for the Poisson distribution,'' \emph{Biometrika},
+vol.~28, pp.~437--442, 1936. doi: 10.1093/biomet/28.3-4.437.
+
+\end{thebibliography}
+
+\section*{Contributi}
+
+\begin{itemize}
+  \item \textbf{Matteo Raggi:} la direzione ``da evento a nome'' dell'individuazione dei
+  picchi/crolli per RQ2 (partendo dagli eventi mediatici noti per verificarne l'impatto sui
+  nomi) e la relativa organizzazione per settore (Cinema \& Serie TV, Musica \& Pop Culture,
+  Sport) dell'Event Study, l'intera RQ3, e una quota prevalente della stesura del testo del lavoro.
+  \item \textbf{Elia Friberg:} l'intera RQ1, la direzione ``da nome a evento'' dell'individuazione dei
+  picchi/crolli per RQ2 (partendo dalle anomalie nei dati dei nomi per risalire alla causa
+  mediatica), l'applicazione dell'inference stress test di Roccetti \cite{roccetti2026}
+  (Sezioni~\ref{sec:metodologia_garwood} e \ref{sec:risultati_garwood}) con relativa validazione
+  numerica indipendente, e la parte restante della stesura del testo del lavoro.
+\end{itemize}
+
+\end{document}

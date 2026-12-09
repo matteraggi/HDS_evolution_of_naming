@@ -18,7 +18,7 @@
 
 \begin{document}
 
-\title{Relazione aggiuntiva: applicazione dell'inference stress test di Roccetti (2026)\\a RQ2 e all'Event Study}
+\title{Applicazione dell'inference stress test di Roccetti\\a RQ2 e all'Event Study}
 
 \author{
 \IEEEauthorblockN{Elia Friberg}
@@ -30,48 +30,98 @@
 
 \maketitle
 
-\section{Metodologia adottata}
+\section{Introduzione e metodologia}
 
-Roccetti \cite{roccetti2026} propone un test diagnostico per conteggi rari di eventi Poisson
-osservati su denominatori enormi. Nei nostri dati il conteggio raro $n$ è il numero di nascite
-di un nome in un dato anno, mentre il denominatore $N$ è il totale delle nascite di
-quell'anno/sesso/paese, dell'ordine di 1--2 milioni per gli USA. In presenza di $N$ così grandi, l'errore standard
-di Wald si restringe quasi a zero indipendentemente dalla reale solidità del segnale, producendo
-$p$-value ``ultra-significativi'' che riflettono la scala del database più che l'evidenza
-biologica/comportamentale sottostante.
+Nell'analisi di fenomeni rari su basi dati di grandi dimensioni emerge una distorsione
+statistica ben precisa, diagnosticata da Roccetti \cite{roccetti2026} nel contesto
+dell'epidemiologia e dell'intelligenza artificiale clinica: quando un database conta milioni di
+record, gli strumenti asintotici classici tendono a produrre $p$-value ``ultra significativi''
+che riflettono la scala massiva del denominatore più che la reale solidità del fenomeno osservato.
 
-Il rimedio proposto sostituisce l'errore standard di Wald con l'errore standard esatto di
-Poisson, che dipende solo dal conteggio osservato $n$, e confronta la stima osservata con il
-limite inferiore esatto dell'intervallo di confidenza di Garwood \cite{garwood1936} costruito
-sullo stesso $n$. L'indice risultante è
+I nostri dati di RQ2 e dell'Event Study presentano esattamente questa struttura. Il numero di
+nascite associate a un singolo nome in un dato anno è spesso un \emph{conteggio raro} ($n$),
+osservato però su un denominatore demografico enorme ($N$, pari a $2\text{--}3 \times 10^5$ nati
+annui per sesso in Italia e $1\text{--}2 \times 10^6$ negli Stati Uniti), con una proporzione
+osservata $\hat{p} = n/N$ molto piccola ($n \ll N$). In questa relazione applichiamo quindi
+l'\emph{inference stress test} proposto da Roccetti per verificare se i segnali emersi nei 17
+casi-studio di picco/crollo e nei 152 eventi dell'Event Study poggino su una base numerica
+strutturalmente solida oppure siano esposti a fragilità da piccoli numeri.
 
+\subsection{Perché l'approssimazione gaussiana di Wald è inadeguata}
+
+Nell'approccio asintotico convenzionale (metodo di Wald), si assume che la variabilità della
+proporzione stimata $\hat{p} = n/N$ segua una curva gaussiana simmetrica con errore standard
 \begin{equation}
-Z_R(n) = \frac{n - \tfrac{1}{2}\chi^2(2n,\, \alpha/2)}{\sqrt{n}}
+\begin{aligned}
+\text{SE}_{\text{Wald}} &= \sqrt{\frac{\hat{p}(1-\hat{p})}{N}}, \\
+\text{IC}_{\text{Wald}}(n) &= n \pm 1{,}96\sqrt{n(1-\hat{p})}
+\end{aligned}
+\label{eq:wald}
+\end{equation}
+e si valuta la significatività contro l'ipotesi nulla $H_0: p = 0$ tramite la statistica
+$Z_{\text{Wald}} = \hat{p}/\text{SE}_{\text{Wald}}$.
+
+Come evidenzia Roccetti, applicare questa approssimazione normale e simmetrica a conteggi rari e
+discreti su gruppi molto numerosi introduce due distorsioni di fondo. Da un lato, un denominatore
+$N$ enorme agisce da riduttore di varianza che comprime $\text{SE}_{\text{Wald}}$ verso zero,
+stringendo artificialmente gli intervalli di confidenza e abbassando i $p$-value fino a creare
+una percezione gonfiata di precisione. Dall'altro, la distribuzione reale dei conteggi rari non è
+gaussiana ma discreta, vincolata allo zero e asimmetrica a destra. Sui nostri dati a numerosità
+minima questo significa che l'intervallo simmetrico \eqref{eq:wald} può persino scendere sotto
+zero (nascite negative), e poiché $Z_{\text{Wald}} = \sqrt{n/(1-\hat{p})} \approx \sqrt{n}$, il
+test contro $H_0: p = 0$ supera la soglia $1{,}96$ ($p < 0{,}05$) già a partire da $n = 4$,
+confondendo la semplice diversità da zero con la solidità della stima.
+
+\subsection{Intervallo esatto di Garwood e stress test \texorpdfstring{$Z_R$}{ZR} di Roccetti}
+
+Nel regime degli eventi rari ($n \ll N$), la distribuzione binomiale converge praticamente alla
+distribuzione di Poisson, la cui variabilità naturale è ancorata al solo conteggio osservato
+($\text{Var} = \mu$). L'errore standard esatto di Poisson per un tasso $\hat{\lambda} = n/N$ è
+quindi $\text{SE}_{\text{Poisson}}(\hat{\lambda}) = \sqrt{n}/N$, proporzionale alla scarsità
+reale degli eventi e non compresso artificialmente dai non-eventi.
+
+Per evitare qualsiasi ipotesi di simmetria gaussiana, Garwood \cite{garwood1936} costruisce
+l'intervallo di confidenza esatto al $95\%$ ($\alpha = 0{,}05$) mappando i conteggi di Poisson
+sui quantili della distribuzione chi-quadrato ($\chi^2$):
+\begin{equation}
+\begin{aligned}
+L_G(n) &= \tfrac{1}{2}\,\chi^2(2n,\, \alpha/2), \\
+U_G(n) &= \tfrac{1}{2}\,\chi^2\bigl(2(n+1),\, 1-\alpha/2\bigr),
+\end{aligned}
+\label{eq:garwood_ic}
+\end{equation}
+con $\text{IC}_{\text{Garwood}}(n) = [L_G(n),\, U_G(n)]$. L'uso di $2n$ e $2(n+1)$ gradi di
+libertà rispetta il vincolo di positività allo zero ($L_G(n) > 0$ per ogni $n \ge 1$) e modella
+dinamicamente l'asimmetria a destra dei piccoli conteggi, convergendo verso l'intervallo
+simmetrico di Wald solo quando $n$ diventa elevato.
+
+Il passo metodologico introdotto da Roccetti \cite{roccetti2026} consiste nel riutilizzare il
+limite inferiore esatto di Garwood non come semplice bordo descrittivo, ma come \emph{soglia di
+resistenza} (benchmark nullo $H_0 = L_G(n)/N$) in uno stress test attivo calcolato con l'errore
+standard esatto di Poisson. Scrivendo l'indice in scala di tassi ($\hat{\lambda} = n/N$), il
+denominatore $N$ si cancella esattamente:
+\begin{equation}
+\begin{aligned}
+Z_R(n) &= \frac{\hat{\lambda} - L_G(n)/N}{\text{SE}_{\text{Poisson}}(\hat{\lambda})}
+= \frac{n/N - \tfrac{1}{2}\chi^2(2n,\,\alpha/2)/N}{\sqrt{n}/N} \\
+&= \frac{n - \tfrac{1}{2}\chi^2(2n,\,\alpha/2)}{\sqrt{n}}.
+\end{aligned}
 \label{eq:zr}
 \end{equation}
+Grazie a questa cancellazione algebrica, $Z_R(n)$ dipende \emph{unicamente dal conteggio grezzo
+osservato $n$}: l'indice è completamente invariante rispetto alla dimensione $N$ del database e
+neutralizza l'inflazione di significatività dovuta alla scala dei grandi archivi.
 
-dove $\chi^2(2n, \alpha/2)$ è il quantile $\alpha/2$ della distribuzione chi-quadrato con $2n$
-gradi di libertà ($\alpha = 0{,}05$). Una proprietà algebrica notevole della formula
-\eqref{eq:zr} è che il denominatore $N$ si cancella completamente: $Z_R$ dipende solo dal
-conteggio grezzo $n$, non dalla popolazione totale. È proprio questa cancellazione a rendere
-l'indice immune all'inflazione di significatività causata da un denominatore enorme.
-
-\textbf{Come interpretiamo l'indice in questa relazione (proprietà asintotica).} Per
-costruzione matematica, utilizzando i quantili esatti della distribuzione $\chi^2$, $Z_R(n)$ è
-una funzione strettamente crescente di $n$ che converge asintoticamente a $1{,}95996\dots$
-\emph{dal basso}, senza mai raggiungere esattamente la soglia $1{,}96$ per alcun conteggio
-finito $n$ (ad esempio: $Z_R(23) = 1{,}756$, $Z_R(463) = 1{,}916$, $Z_R(10^6) = 1{,}9590$,
-$Z_R(10^8) = 1{,}9599$). Questo comportamento è una conseguenza diretta dell'asimmetria della
-distribuzione esatta di Poisson rispetto all'approssimazione normale simmetrica: il limite
-inferiore esatto di Garwood resta sempre più conservativo di quanto necessario affinché
-lo scarto raggiunga l'asintoto normale. Coerentemente con la
-definizione datane dallo stesso autore (``a standardized descriptive index of structural
-distance''), utilizziamo quindi $Z_R(n)$ come \emph{indice continuo della distanza strutturale}
-di ciascuna stima dal proprio riferimento asintotico $1{,}96$ (calcolato con quantili esatti
-tramite \texttt{scipy.stats.chi2.ppf}). Valori di $Z_R$ più vicini a $1{,}96$ indicano
-conteggi la cui stima è strutturalmente più solida (meno esposta all'illusione di precisione
-della scala del database); valori più lontani segnalano conteggi la cui apparente robustezza
-statistica poggia su una base numerica più esigua.
+Come chiarito esplicitamente da Roccetti, l'indice $Z_R(n)$ non sostituisce un test di ipotesi
+frequentista tradizionale, ma agisce come \emph{indice descrittivo standardizzato di distanza
+strutturale} (\emph{``a standardized descriptive index of structural distance''}) che misura
+quanti errori standard di Poisson separano la stima osservata dal suo estremo inferiore esatto di
+incertezza. Al crescere di $n$, per gli sviluppi asintotici del quantile $\chi^2$, $Z_R(n)$
+cresce monotonicamente e converge in modo naturale al riferimento normale $1{,}96$ per
+$\alpha = 0{,}05$. Valori vicini a $1{,}96$ indicano quindi conteggi strutturalmente solidi e
+ormai prossimi al regime gaussiano. Valori sensibilmente più bassi segnalano invece stime che
+poggiano su una base numerica esigua, dove l'incertezza intrinseca degli eventi rari resta
+elevata.
 
 \section{Applicazione a RQ2: le 17 storie di picco/crollo}
 
@@ -124,7 +174,7 @@ fragile. I quattro casi di flessione (Hillary, Kobe, Alexa, Erica) mostrano valo
 entrambi ravvicinati al riferimento ($1{,}91$--$1{,}94$), partendo da conteggi già
 nell'ordine delle centinaia/migliaia.
 
-\section{Applicazione all'Event Study confermativo ($N=152$)}
+\section{Applicazione all'Event Study confermativo (\texorpdfstring{$N=152$}{N=152})}
 
 Per ciascuno dei 152 eventi mediatici, $Z_R$ è stato calcolato sulla somma dei conteggi
 grezzi nella finestra post-evento (fino a 2 anni), la stessa finestra usata per il calcolo
@@ -174,7 +224,7 @@ Arisa   & Musica \& Pop Culture & IT & 17  & 19 & 1,735 \\
 \end{table*}
 
 Le otto storie strutturalmente più distanti dal riferimento asintotico ($Z_R$ più basso,
-quelle il cui impatto netto DiD in Tabella 18 poggia sul conteggio grezzo post-evento più
+quelle il cui impatto netto DiD in Tabella IV poggia sul conteggio grezzo post-evento più
 esiguo) sono riportate in Tabella \ref{tab:eventstudy_fragili}.
 
 
@@ -206,7 +256,7 @@ numerosità), individuando puntualmente i candidati più esposti a quel rischio.
 \bibitem{roccetti2026}
 M.~Roccetti, ``An AI for diseases or a sick AI? The epistemological pathology of big data
 overload and the loss of statistical significance,'' \emph{Frontiers in Artificial
-Intelligence}, vol.~9, p.~1961525, 2026, doi: 10.3389/frai.2026.1961525 (Author's Proof).
+Intelligence}, vol.~9, p.~1961525, 2026, doi: 10.3389/frai.2026.1961525.
 
 \bibitem{garwood1936}
 F.~Garwood, ``Fiducial limits for the Poisson distribution,'' \emph{Biometrika}, vol.~28,
@@ -214,15 +264,14 @@ pp.~437--442, 1936, doi: 10.1093/biomet/28.3-4.437.
 
 \end{thebibliography}
 
-\clearpage % Contributi da soli sull'ultima pagina
 \section*{Contributi}
 
 \begin{itemize}
-  \item \textbf{Matteo Raggi:} la direzione ``da evento a nome'' dell'individuazione dei
+  \item Matteo Raggi: la direzione ``da evento a nome'' dell'individuazione dei
   picchi/crolli per RQ2 (partendo dagli eventi mediatici noti per verificarne l'impatto sui
   nomi) e la relativa organizzazione per settore (Cinema \& Serie TV, Musica \& Pop Culture,
   Sport) dell'Event Study, l'intera RQ3, e una quota prevalente della stesura del testo della tesi.
-  \item \textbf{Elia Friberg:} l'intera RQ1, la direzione ``da nome a evento'' dell'individuazione dei
+  \item Elia Friberg: l'intera RQ1, la direzione ``da nome a evento'' dell'individuazione dei
   picchi/crolli per RQ2 (partendo dalle anomalie nei dati dei nomi per risalire alla causa
   mediatica), l'applicazione dell'inference stress test di Roccetti \cite{roccetti2026}
   descritta in questa relazione (Sezioni I--IV) con relativa validazione numerica indipendente,
