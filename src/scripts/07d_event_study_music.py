@@ -40,7 +40,8 @@ def load_us_data():
             sex = r["sex"].upper()
             year = int(r["year"])
             freq = float(r["rel_freq"]) * 100000.0  # per 100,000 births
-            data[(name_norm, sex)][year] = freq
+            # varianti ortografiche (es. CELINE e CELINE') confluiscono nello stesso nome: si sommano
+            data[(name_norm, sex)][year] = data[(name_norm, sex)].get(year, 0.0) + freq
     return data
 
 
@@ -52,7 +53,8 @@ def load_it_data():
             sex = r["gender"].upper()
             year = int(r["year"])
             freq = float(r["percent"]) * 1000.0  # per 100,000 births
-            data[(name_norm, sex)][year] = freq
+            # varianti ortografiche (es. CELINE e CELINE') confluiscono nello stesso nome: si sommano
+            data[(name_norm, sex)][year] = data[(name_norm, sex)].get(year, 0.0) + freq
     return data
 
 

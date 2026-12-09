@@ -1,5 +1,5 @@
 Categoria Evento,N,Media DiD (%),Mediana DiD (%),Wilcoxon W,p,Esito
-Cinema & Serie TV,71,+232.2%,+9.0%,574.5,5.56e-05,Significativo
-Musica & Pop Culture,46,+244.9%,+31.1%,233.0,5.44e-04,Significativo
-Sport,35,+76.2%,+2.0%,234.0,1.90e-01,Non significativo
-TOTALE,152,+200.1%,+9.4%,2954.5,1.44e-07,Significativo
+Cinema & Serie TV,71,+232.1%,+9.3%,580.0,6.35e-05,Significativo
+Musica & Pop Culture,46,+263.3%,+31.2%,203.0,1.26e-04,Significativo
+Sport,35,+79.2%,+3.6%,212.0,9.34e-02,Non significativo
+TOTALE,152,+206.3%,+11.1%,2761.5,1.97e-08,Significativo

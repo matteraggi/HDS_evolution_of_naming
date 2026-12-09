@@ -14,6 +14,7 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{0pt} % nessun rientro a inizio paragrafo, come per gli a capo con \\
 
 \begin{document}
 
@@ -31,17 +32,17 @@
 
 \begin{abstract}
 Questo lavoro analizza come sono cambiate le scelte dei nomi dei neonati negli Stati Uniti (1880--2025)
- e in Italia (1999--2024), mettendo a confronto due culture diverse per comprendere le mode onomastiche,
- l'impatto dei mass media e l'evoluzione dei ruoli di genere. Attraverso l'analisi dei dati di milioni
- di nascite, emergono tre risultati principali. Primo, in entrambi i paesi i genitori cercano sempre più 
- nomi unici e variati, riducendo la concentrazione sui pochi nomi tradizionali del passato, mentre le 
- preferenze americane e italiane si stanno lentamente avvicinando. Secondo, analizzando 152 eventi nel 
- mondo del cinema, della musica e dello sport, dimostriamo che i personaggi dei film e delle serie TV 
- (+232\%) e le star della musica pop (+245\%) scatenano vere e proprie mode collettive che durano negli 
- anni. 
- Terzo, la diffusione dei nomi gender-neutral (unissex) mostra una profonda differenza culturale: 
- negli USA l'uso di nomi neutri è in costante crescita (dal 7,3\% all'8,8\%), mentre in Italia rimane 
- un fenomeno quasi del tutto assente (sotto lo 0,2\%).
+e in Italia (1999--2024), mettendo a confronto due culture diverse per comprendere le mode onomastiche,
+l'impatto dei mass media e l'evoluzione dei ruoli di genere. Attraverso l'analisi dei dati di milioni
+di nascite, emergono tre risultati principali. Primo, in entrambi i paesi i genitori cercano sempre più 
+nomi unici e variati, riducendo la concentrazione sui pochi nomi tradizionali del passato, mentre le 
+preferenze americane e italiane si stanno lentamente avvicinando. Secondo, analizzando 152 eventi nel 
+mondo del cinema, della musica e dello sport, dimostriamo che i personaggi dei film e delle serie TV 
+(+232\%) e le star della musica pop (+263\%) scatenano vere e proprie mode collettive che durano negli 
+anni. 
+Terzo, la diffusione dei nomi gender-neutral (unissex) mostra una profonda differenza culturale: 
+negli USA l'uso di nomi neutri è in costante crescita (dal 7,3\% all'8,8\%), mentre in Italia rimane 
+un fenomeno quasi del tutto assente (sotto lo 0,2\%).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -61,12 +62,12 @@ quali la cultura di massa, lo shock mediatico, le trasformazioni valoriali o le 
 
 A differenza di altri domini culturali (come la musica, la moda di abbigliamento o i prodotti mediatici) 
 in cui le preferenze individuali sono sollecitate da campagne pubblicitarie o da algoritmi di raccomandazione
- (tematiche vagliate in fase preliminare di ricerca, quali i bias nei sistemi di raccomandazione 
+(tematiche vagliate in fase preliminare di ricerca, quali i bias nei sistemi di raccomandazione 
 o la teoria dell'onnivoro culturale sui dati GSS), l'onomastica rappresenta un cosiddetto
- \textbf{osservatorio di laboratorio "puro"} \cite{lieberson2000}. 
- In pratica non esiste un'industria commerciale che promuova attivamente un nome a discapito di un altro, 
- e di conseguenza, le fluttuazioni temporali riflettono quasi esclusivamente l'evoluzione spontanea 
- del gusto sociale e l'impatto degli stimoli ambientali.
+\textbf{osservatorio di laboratorio "puro"} \cite{lieberson2000}. 
+In pratica non esiste un'industria commerciale che promuova attivamente un nome a discapito di un altro, 
+e di conseguenza, le fluttuazioni temporali riflettono quasi esclusivamente l'evoluzione spontanea 
+del gusto sociale e l'impatto degli stimoli ambientali.
 
 Dal punto di vista teorico, il dibattito sociologico sul gusto sociale si articola principalmente 
 attorno a due paradigmi interpretativi complementari. Da un lato, il modello delle mode interne 
@@ -143,11 +144,11 @@ combinazione osservata; l'unico limite dichiarato è una soglia di soppressione 
 meno di 5 nascite. \\
 Dopo la pulizia, la tabella risultante conta oltre 2,18 milioni di combinazioni
 \texttt{nome/anno/sesso}. \\
-\textbf{Italia:} Il piano di ricerca iniziale prevedeva, per l'Italia, la stessa acquisizione manuale
-usata per gli Stati Uniti. Questo si è reso necessario perché l'ISTAT non pubblica una tabella
-cumulativa bulk \texttt{nome $\times$ anno $\times$ sesso $\times$ conteggio} attraverso i suoi canali
-ufficiali (dovrebbe essere disponibile tramite il portale ``Open Data / High Value Datasets'', ma quel
-dataset non è presente).
+\textbf{Italia:} Il piano di ricerca iniziale prevedeva, per l'Italia, un'acquisizione analoga a
+quella degli Stati Uniti, a partire da un archivio ufficiale scaricabile. Non è stato possibile
+perché l'ISTAT non pubblica una tabella cumulativa bulk \texttt{nome $\times$ anno $\times$ sesso
+$\times$ conteggio} attraverso i suoi canali ufficiali (dovrebbe essere disponibile tramite il
+portale ``Open Data / High Value Datasets'', ma quel dataset non è presente).
 
 La raccolta manuale è stata svolta in una prima fase (2004 e 2006-2024),
 attingendo a 14 PDF ISTAT con nomix.it come fonte secondaria per gli anni non altrimenti reperibili,
@@ -167,14 +168,20 @@ massimo per richiesta non costante e non documentato, individuato per ciascun an
 binaria.
 
 La copertura media risultante è dell'86\% delle nascite sui 26 anni, con un minimo del 66\% nel 2021
-(il caso peggiore); si veda Fig.~\ref{fig:istat_coverage} per il dettaglio anno per anno. 
+(il caso peggiore); si veda Fig.~\ref{fig:istat_coverage} per il dettaglio anno per anno. Poiché
+il servizio restituisce i nomi in ordine di frequenza decrescente, ciò che si perde negli anni a
+copertura parziale è la coda dei nomi più rari: i nomi catturati sono sempre i più diffusi, quelli
+con la quota di nascite maggiore.
 
-Prima di adottare questi dati come fonte primaria sono stati eseguiti due controlli: 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_istat_coverage.png}
+\caption{Completezza dei dati ISTAT contanomi per anno, 1999-2024.}
+\label{fig:istat_coverage}
+\end{figure}
 
-i valori estratti
-per il 2024 sono stati
-confrontati con quelli della raccolta manuale, risultando identici; 
-
+Prima di adottare questi dati come fonte primaria sono stati eseguiti due controlli: i valori
+estratti per il 2024 sono stati confrontati con quelli della raccolta manuale, risultando identici;
 l'impatto della copertura
 variabile sulle metriche utilizzate è stato quantificato empiricamente, non assunto (si veda
 Sezione~\ref{sec:validazione}). La finestra comparabile USA/Italia risultante, \textbf{1999-2024} (26
@@ -195,6 +202,13 @@ sottoinsieme catturato dallo scraping. \\
 Questa proprietà rende possibile usare la quota di
 concentrazione come metrica robusta anche negli anni con copertura non totale.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_us_entropy_1880_2025.png}
+\caption{Entropia di Shannon dei nomi USA, 1880-2025 (figura di approfondimento, non comparativa).}
+\label{fig:us_entropy}
+\end{figure}
+
 \subsection{La metrica di diversità primaria e il ruolo dell'entropia di Shannon}
 
 Il piano di ricerca originario prevedeva l'uso dell'entropia di Shannon come metrica primaria in
@@ -212,20 +226,6 @@ la \textbf{quota di concentrazione dei primi $N$ nomi} (top-10 e top-50), un pro
 validato in letteratura \cite{ogihara2025a} ($r \approx -0{,}96$ a $-0{,}99$ con un indice di varietà
 indipendente), che dipende solo dai nomi più popolari.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig2_us_entropy_1880_2025.png}
-\caption{Entropia di Shannon dei nomi USA, 1880-2025 (figura di approfondimento, non comparativa).}
-\label{fig:us_entropy}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig3_istat_coverage.png}
-\caption{Completezza dei dati ISTAT contanomi per anno, 1999-2024.}
-\label{fig:istat_coverage}
-\end{figure}
-
 \subsection{Validazione scientifica}
 \label{sec:validazione}
 
@@ -234,6 +234,18 @@ Questa sezione distingue esplicitamente due categorie di verifica: \textbf{test 
 e \textbf{controlli di robustezza/sensibilità}, che non
 testano un'ipotesi statistica ma quantificano quanto una conclusione cambierebbe con una scelta
 metodologica diversa.
+
+\input{tables_tex/table17.tex}
+
+\input{tables_tex/table14.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_coverage_bias_check.png}
+\caption{Sensibilità dell'entropia di Shannon alla profondità di copertura
+(la quota primi 10/50/100 ha bias esattamente zero a ogni profondità, si veda Tabella~\ref{tab:coverage_bias}).}
+\label{fig:coverage_bias}
+\end{figure}
 
 \textbf{Mann-Kendall} \cite{mann1945, kendall1975}. $H_0$: nessun trend monotono; $H_1$: trend
 monotono (crescente/decrescente). Su tutte le combinazioni testate sui dati USA, $H_0$ è respinta con
@@ -245,8 +257,8 @@ sessi e a entrambe le soglie con $p = 2{,}98 \times 10^{-8}$: l'Italia è sistem
 concentrata in ogni singolo anno, indipendentemente da quanti nomi si contano.
 
 \textbf{Mann-Kendall sulla serie differenza (USA$-$Italia)}, primi 10 e primi 50: per le femmine il
-risultato è coerente a entrambe le soglie, $H_0$ respinta (primi-10 $p = 1{,}6 \times 10^{-5}$;
-primi-50 $p = 4{,}8 \times 10^{-3}$), divario in riduzione. Per i maschi il risultato dipende dalla
+risultato è coerente a entrambe le soglie, $H_0$ respinta (primi 10 $p = 1{,}6 \times 10^{-5}$;
+primi 50 $p = 4{,}8 \times 10^{-3}$), divario in riduzione. Per i maschi il risultato dipende dalla
 soglia: $H_0$ non respinta ai primi 10 ($p = 0{,}078$, divario stabile), ma respinta ai primi 50
 ($p = 5{,}0 \times 10^{-7}$, divario in lieve allargamento); si veda Sezione~\ref{sec:risultati} per
 la discussione di questa dipendenza dalla soglia.
@@ -255,8 +267,6 @@ la discussione di questa dipendenza dalla soglia.
 $p = 2{,}4 \times 10^{-12}$, $\tau = 0{,}98$; femmine $p = 2{,}8 \times 10^{-11}$): convergenza
 statisticamente robusta.
 
-\input{tables_tex/table17.tex}
-
 Gli \textbf{intervalli di confidenza bootstrap} sulla pendenza di Sen (percentile, 2000 iterazioni) non
 costituiscono un test di ipotesi formale in senso stretto, la non sovrapposizione è un'euristica
 informale, riportata come conferma supplementare del test Mann-Kendall sulla serie differenza, non
@@ -264,20 +274,10 @@ come prova indipendente.
 
 Il \textbf{controllo di robustezza alla profondità di copertura per la concentrazione e l'entropia} (troncamento artificiale dei due anni
 italiani completi alle profondità reali degli altri anni) mostra che la distorsione sulla quota
-primi-10/primi-50/primi-100 è \textbf{esattamente zero a ogni profondità testata}, mentre l'entropia di Shannon
+primi 10/50/100 è esattamente zero a ogni profondità testata, mentre l'entropia di Shannon
 mostra una distorsione monotona dal $-19\%$ al $-50\%$ (Tabella~\ref{tab:coverage_bias},
 Fig.~\ref{fig:coverage_bias}): da qui la scelta di riportare l'entropia italiana solo per il
 2022-2024.
-
-\input{tables_tex/table14.tex}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig4_coverage_bias_check.png}
-\caption{Sensibilità dell'entropia di Shannon alla profondità di copertura 
-(la quota primi-10/50/100 ha bias esattamente zero a ogni profondità, si veda Tabella~\ref{tab:coverage_bias}).}
-\label{fig:coverage_bias}
-\end{figure}
 
 Il \textbf{controllo di robustezza della similarità coseno rispetto alla copertura}
 dimostra che il troncamento della distribuzione italiana produce un'alterazione contenuta della
@@ -332,15 +332,18 @@ sulla distribuzione degli impatti netti, per categoria mediatica e sul totale.
 \subsection{Limiti metodologici principali}
 
 \textbf{(1)} la soglia di soppressione SSA sottostima leggermente la diversità storica USA; inoltre
-il dataset SSA registra richieste di Social Security Number, non nascite: per le coorti nate prima
+il dataset SSA registra richieste di Social Security Number, non nascite: per i nati prima
 del 1937 (anno di avvio delle assegnazioni) compaiono solo le persone sopravvissute fino a richiedere
-un numero da adulte. Rispetto alle nascite NCHS/CDC manca oltre la metà dei nati fino al 1915 e
+un numero da adulte. Rispetto alle nascite ufficiali registrate dal National Center for Health
+Statistics (NCHS, l'ufficio statistico dei CDC) manca oltre la metà dei nati fino al 1915 e
 ancora il 10-15\% intorno al 1935, mentre dal 1955 il divario si stabilizza al 2-8\% (soglia di
 soppressione e nati senza SSN). La selezione non è casuale: il Social Security Act del 1935
 escludeva i lavoratori agricoli e domestici, categorie in cui era concentrata gran parte della
-popolazione afroamericana del Sud. Le stime pre-1937 vanno quindi lette come indicative;
+popolazione afroamericana del Sud. Si tratta di una popolazione con tradizioni e pratiche di
+scelta del nome in parte distinte, la cui diversità onomastica risulta quindi sottorappresentata
+nei dati di quegli anni. Le stime pre-1937 vanno quindi lette come indicative;
 restringendo il test di Mann-Kendall al periodo 1937-2025 il trend di deconcentrazione resta
-comunque fortemente significativo, e anzi più netto (quota primi-10: $\tau = -0{,}95$ maschi,
+comunque fortemente significativo, e anzi più netto (quota primi 10: $\tau = -0{,}95$ maschi,
 $-0{,}78$ femmine, $p < 10^{-26}$). Le analisi comparative USA-Italia, l'Event Study e RQ3
 (1999-2024) non sono interessate dal problema; \\
 \textbf{(2)} la copertura ISTAT variabile per anno non distorce la quota di concentrazione ma limita
@@ -364,13 +367,10 @@ survivorship bias sui casi a $n$ più basso (si veda Sezione~\ref{sec:risultati}
 Partiamo dal dato più semplice da enunciare. Negli Stati Uniti, la quota di nascite maschili coperta
 dai primi 10 nomi è passata da circa il 44\% nel 1880 a circa l'8\% nel 2025: un crollo di oltre
 cinque volte in 145 anni, monotono e statisticamente solidissimo (Mann-Kendall, $p < 0{,}001$ su tutte
-le 18 combinazioni testate tra metriche, sessi e finestre temporali). Poiché le coorti
-precedenti al 1937 sono registrate solo retrospettivamente (si veda il limite (1)), il dato del
+le 18 combinazioni testate tra metriche, sessi e finestre temporali). Poiché le generazioni
+nate prima del 1937 sono registrate solo retrospettivamente (si veda il limite (1)), il dato del
 1880 va letto come indicativo: partendo dal 1937, primo anno di registrazione piena, la quota
-scende comunque dal 34\% all'8\%. \\
-La Fig.~\ref{fig:us_entropy}
-mostra la stessa storia raccontata dall'entropia: un minimo relativo negli anni del baby boom, poi una
-salita quasi ininterrotta.
+scende comunque dal 34\% all'8\%.
 
 Sulla finestra comparabile 1999-2024 (Fig.~\ref{fig:us_italy_comparison}), l'Italia parte più
 concentrata degli Stati Uniti e resta più concentrata per tutti i 26 anni osservati, sia guardando ai
@@ -383,11 +383,11 @@ contano.
 
 L'analisi quantitativa evidenzia inoltre una marcata asimmetria strutturale tra i sessi in entrambi i 
 contesti nazionali: i nomi femminili risultano stabilmente meno concentrati rispetto a quelli
-maschili. Negli Stati Uniti, la quota primi-50 per le femmine scende dal 58{,}4\% nel 1880 al
+maschili. Negli Stati Uniti, la quota primi 50 per le femmine scende dal 58{,}4\% nel 1880 al
 21{,}4\% nel 2025 (pendenza di Sen pari a $-0{,}0022$/anno, $p < 0{,}001$), mentre per i
 maschi la quota scende dal 70{,}3\% al 25{,}0\% (pendenza di Sen pari a
 $-0{,}0022$/anno): il ritmo di lungo periodo è quindi analogo, ma il livello femminile
-resta più basso in ogni anno osservato. Lo stesso divario si ritrova in Italia (quota primi-50 nel
+resta più basso in ogni anno osservato. Lo stesso divario si ritrova in Italia (quota primi 50 nel
 1999: 56{,}4\% femmine contro 67{,}3\% maschi; nel 2024: 46{,}8\% contro 53{,}3\%). Questa maggiore
 variabilità femminile riflette una minore pressione tradizionale 
 all'ereditarietà del nome di famiglia (come la trasmissione del nome del padre o del nonno) ed una maggiore 
@@ -397,10 +397,10 @@ Quello che cambia, ed è più interessante, è la \emph{velocità} con cui il di
 dove l'analisi di robustezza sulle soglie di concentrazione (Top-10 vs Top-50 vs Top-100) rivela una 
 sfumatura cruciale. \\
 Per i nomi femminili il quadro è coerente a entrambe le soglie: l'Italia diversifica significativamente 
-più in fretta degli USA (pendenza di Sen primi-10: $-0{,}0033$/anno contro $-0{,}0011$/anno degli USA; 
-primi-50: $-0{,}0041$/anno contro $-0{,}0028$/anno; intervalli \textbf{non} sovrapposti in entrambi i casi, 
-serie differenza con trend crescente significativo sia a primi-10 ($p = 1{,}6 \times 10^{-5}$) 
-sia a primi-50 ($p = 4{,}8 \times 10^{-3}$)): il divario femminile si sta chiudendo, ed è un risultato 
+più in fretta degli USA (pendenza di Sen primi 10: $-0{,}0033$/anno contro $-0{,}0011$/anno degli USA; 
+primi 50: $-0{,}0041$/anno contro $-0{,}0028$/anno; intervalli \textbf{non} sovrapposti in entrambi i casi, 
+serie differenza con trend crescente significativo sia a primi 10 ($p = 1{,}6 \times 10^{-5}$) 
+sia a primi 50 ($p = 4{,}8 \times 10^{-3}$)): il divario femminile si sta chiudendo, ed è un risultato 
 robusto rispetto a quale soglia di concentrazione si usa.
 
 Per i nomi maschili, invece, il risultato dipende dalla soglia scelta. \\
@@ -440,7 +440,7 @@ entro il 2024. Nomi di chiara origine anglo-americana che attraversano il confin
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig6_us_italy_convergence.png}
-\caption{Convergenza dei nomi USA-Italia, 1999-2024: similarità coseno (sopra) e sovrapposizione primi-100 (sotto).}
+\caption{Convergenza dei nomi USA-Italia, 1999-2024: similarità coseno (sopra) e sovrapposizione primi 100 (sotto).}
 \label{fig:convergence}
 \end{figure}
 
@@ -460,7 +460,7 @@ sesso e paese con frequenza pre-evento entro il ${\pm}35\%$ di quella del nome e
 Come sintetizzato nella Tabella~\ref{tab:event_study_summary} e visibile nella 
 Fig.~\ref{fig:event_study_categories}, l'esito complessivo dell'Event Study conferma un impatto causale 
 delle esposizioni mediatiche di massa su scala globale (test di Wilcoxon per ranghi con segno complessivo:
- $W = 2954{,}5, p = 1{,}44 \times 10^{-7}$).
+$W = 2761{,}5, p = 1{,}97 \times 10^{-8}$).
 
 \input{tables_tex/table18.tex}
 
@@ -469,15 +469,15 @@ L'analisi comparativa tra categorie mediatiche rivela tuttavia una netta differe
 \begin{enumerate}
     \item \textbf{Cinema \& Serie TV ($N=71$)}: I personaggi della finzione cinematografica e televisiva 
     (es. \emph{Elsa}, \emph{Khaleesi}, \emph{Katniss}, \emph{Rey}, \emph{Sole}, \emph{Chanel}) 
-    producono uno shock culturale massivo, con un impatto netto medio DiD del \textbf{$+232{,}2\%$}
-     rispetto ai controlli ($p = 5{,}56 \times 10^{-5}$, altamente significativo).
+    producono uno shock culturale massivo, con un impatto netto medio DiD del \textbf{$+232{,}1\%$}
+     rispetto ai controlli ($p = 6{,}35 \times 10^{-5}$, altamente significativo).
     \item \textbf{Musica \& Pop Culture ($N=46$)}: Le icone della musica pop e i protagonisti dello 
     spettacolo (es. \emph{Aaliyah}, \emph{Kesha}, \emph{Elodie}, \emph{Soleil}, \emph{Blanco}) 
-    generano un impatto netto medio DiD del \textbf{$+244{,}9\%$} rispetto ai controlli 
-    ($p = 5{,}44 \times 10^{-4}$, altamente significativo).
+    generano un impatto netto medio DiD del \textbf{$+263{,}3\%$} rispetto ai controlli 
+    ($p = 1{,}26 \times 10^{-4}$, altamente significativo).
     \item \textbf{Sport ($N=35$)}: I campioni sportivi (es. vincitori dei Mondiali di calcio o campioni NBA) 
-    registrano un impatto netto medio DiD del $+76{,}2\%$, ma il test statistico aggregato mostra 
-    che l'effetto \textbf{non è statisticamente significativo sull'intera popolazione} ($p = 0{,}190$).
+    registrano un impatto netto medio DiD del $+79{,}2\%$, ma il test statistico aggregato mostra 
+    che l'effetto \textbf{non è statisticamente significativo sull'intera popolazione} ($p = 0{,}093$).
 \end{enumerate}
 
 Per verificare l'ipotesi di adozione strutturale permanente ($H_{2b}$), l'analisi dell'Event Study è 
@@ -519,7 +519,7 @@ Sul lato italiano spiccano: \textbf{Karol}, aumentato di 78 volte nel 2005
 (in coincidenza con la morte di Papa Giovanni Paolo II, Karol Wojtyła, e la trasmissione della fiction TV 
 a lui dedicata); \textbf{Adele}, che mostra il ritardo temporale di recepimento culturale tra USA (2011) e 
 Italia (2012); \textbf{Elodie} (Sanremo 2017); \textbf{Soleil} (\emph{Grande Fratello Vip} 2021); e 
- \textbf{Chanel} (2007, nascita della figlia di Totti e Blasi abbinata al fascino del brand).
+\textbf{Chanel} (2007, nascita della figlia di Totti e Blasi abbinata al fascino del brand).
 
 \input{tables_tex/table20.tex}
 
@@ -542,8 +542,7 @@ per non associare la propria figlia a un dispositivo che ``obbedisce a comando.'
 Sul lato italiano, il caso verificato è \textbf{Erica}, che dimezza il proprio uso tra il 1999 e il
 2002 (863 nascite nel 1999, 416 nel 2002). \\
 La tempistica coincide in modo preciso con il delitto di
-Novi Ligure: nel febbraio 2001 Erika De Nardo, sedici anni, uccide la madre e il fratellino insieme al
-fidanzato, uno dei casi di cronaca nera più seguiti degli anni 2000 in Italia, con il processo che
+Novi Ligure: nel febbraio 2001 il duplice omicidio commesso da Erika De Nardo diventa uno dei casi di cronaca nera più seguiti degli anni 2000 in Italia, con il processo che
 tiene banco sui media fino alla sentenza d'appello di maggio 2002, esattamente il periodo in cui il
 calo del nome si aggrava ulteriormente. \\
 Un secondo candidato italiano, Enrica (nome foneticamente
@@ -651,17 +650,17 @@ probabilmente in due fattori strutturali: la morfologia linguistica e l'architet
 
 Dal punto di vista linguistico, la lingua italiana possiede una struttura flessiva con forte marcatura 
 di genere fonetico, in cui la desinenza in \emph{-o} identifica quasi univocamente la maschilità e quella 
-in \emph{-a} la femminilità (con pochissime eccezioni tradizionali come Andrea o Mattia). Al contrario, 
+in \emph{-a} la femminilità (con pochissime eccezioni tradizionali come Andrea o Elia). Al contrario, 
 la lingua inglese presenta una struttura fonetica non flessiva che facilita l'attribuzione di nomi neutri 
 o l'adozione di cognomi storici come primi nomi (\emph{Avery}, \emph{Riley}, \emph{Jordan}, \emph{Peyton},
- \emph{Quinn}).
+\emph{Quinn}).
 
 Dal punto di vista normativo, l'ordinamento giuridico italiano ha storicamente esercitato un controllo 
 rigido attraverso l'Art. 35 del DPR 396/2000, il quale stabiliva tassativamente che il nome imposto 
 al bambino dovesse corrispondere al sesso biologico indicato nell'atto di nascita. Sebbene sentenze
- recenti abbiano progressivamente attenuato questo vincolo (consentendo ad esempio l'attribuzione del nome 
- Andrea alle femmine), la persistenza delle prassi anagrafiche e la sensibilità culturale tradizionale 
- hanno mantenuto l'onomastica italiana ancorata ad una rigorosa binarietà di genere.
+recenti abbiano progressivamente attenuato questo vincolo (consentendo ad esempio l'attribuzione del nome 
+Andrea alle femmine), la persistenza delle prassi anagrafiche e la sensibilità culturale tradizionale 
+hanno mantenuto l'onomastica italiana ancorata ad una rigorosa binarietà di genere.
 
 \section{Discussione Finale}
 \label{sec:discussione}

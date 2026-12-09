@@ -50,23 +50,23 @@ year,country,title,character,sex,pre_freq_per_100k,post_freq_per_100k,jump_ratio
 2023,US,Barbie,Margot,F,88.28,148.83,1.69,68.59,-3.27,71.85,Top 1 US Box Office ($636M)
 2023,US,Barbie,Barbie,F,1.86,2.6,1.4,40.05,-8.42,48.47,Top 1 US Box Office ($636M)
 2023,US,Oppenheimer,Robert,M,247.46,220.87,0.89,-10.74,-7.19,-3.56,Top 3 US Box Office ($326M)
-2000,IT,Chiedimi se sono felice,Giacomo,M,935.1,900.28,0.96,-3.72,-10.12,6.39,Cinetel Top Box Office Italia (€28.4M)
-2001,IT,Harry Potter e la pietra filosofale,Harry,M,1.09,1.47,1.34,34.32,101.86,-67.54,Cinetel #1 Incasso Italia 2001 (€27.1M)
-2002,IT,Natale sul Nilo,Christian,M,781.59,790.48,1.01,1.14,-7.83,8.97,Cinetel #1 Incasso Italia 2002 (€28.2M)
+2000,IT,Chiedimi se sono felice,Giacomo,M,935.1,900.28,0.96,-3.72,-5.29,1.57,Cinetel Top Box Office Italia (€28.4M)
+2001,IT,Harry Potter e la pietra filosofale,Harry,M,1.09,1.47,1.34,34.32,101.48,-67.16,Cinetel #1 Incasso Italia 2001 (€27.1M)
+2002,IT,Natale sul Nilo,Christian,M,781.59,790.48,1.01,1.14,-8.15,9.28,Cinetel #1 Incasso Italia 2002 (€28.2M)
 2003,IT,Il paradiso all'improvviso,Leonardo,M,1184.49,1309.51,1.11,10.55,-5.06,15.61,Cinetel #1 Incasso Italia 2003 (€24.9M)
-2004,IT,Shrek 2,Fiona,F,3.36,11.47,3.42,241.82,27.2,214.61,Cinetel Top Box Office Italia 2004
+2004,IT,Shrek 2,Fiona,F,3.36,11.47,3.42,241.82,26.4,215.41,Cinetel Top Box Office Italia 2004
 2005,IT,Manuale d'amore,Tommaso,M,1261.28,1590.83,1.26,26.13,-6.6,32.73,Cinetel Top Box Office Italia 2005
 2006,IT,Il codice da Vinci,Robert,M,17.45,33.32,1.91,90.99,-2.62,93.61,Cinetel #1 Incasso Italia 2006 (€28.6M)
 2007,IT,Natale in crociera,Fabio,M,558.82,462.38,0.83,-17.26,-1.11,-16.15,Cinetel #1 Incasso Italia 2007 (€23.4M)
-2007,IT,Coco Chanel (Miniserie TV),Chanel,F,3.04,57.9,19.06,1806.41,-15.05,1821.46,Auditel / Rai #1 Miniserie Pop Impact
-2008,IT,Madagascar 2,Alex,M,329.67,338.95,1.03,2.81,0.97,1.84,Cinetel #1 Incasso Italia 2008 (€25.0M)
-2008,IT,Twilight,Isabella,F,182.63,221.97,1.22,21.54,-10.17,31.71,Cinetel Top Teen Franchise 2008
-2009,IT,L'era glaciale 3,Diego,M,751.41,1065.94,1.42,41.86,-9.97,51.83,Cinetel #2 Incasso Italia 2009 (€29.7M)
+2007,IT,Coco Chanel (Miniserie TV),Chanel,F,3.04,57.9,19.06,1806.41,-14.42,1820.83,Auditel / Rai #1 Miniserie Pop Impact
+2008,IT,Madagascar 2,Alex,M,329.67,338.95,1.03,2.81,0.39,2.42,Cinetel #1 Incasso Italia 2008 (€25.0M)
+2008,IT,Twilight,Isabella,F,182.63,221.97,1.22,21.54,-13.06,34.6,Cinetel Top Teen Franchise 2008
+2009,IT,L'era glaciale 3,Diego,M,751.41,1065.94,1.42,41.86,-8.78,50.64,Cinetel #2 Incasso Italia 2009 (€29.7M)
 2010,IT,Benvenuti al Sud,Mattia,M,2186.51,2405.01,1.1,9.99,-7.65,17.64,Cinetel #1 Incasso Italiano 2010 (€29.8M)
 2010,IT,Alice in Wonderland,Alice,F,1606.51,1572.42,0.98,-2.12,-2.93,0.81,Cinetel #2 Incasso Italia 2010 (€30.4M)
 2012,IT,Benvenuti al Nord,Alberto,M,473.47,356.58,0.75,-24.69,0.95,-25.64,Cinetel #1 Incasso Italia 2012 (€27.1M)
-2013,IT,Sole a catinelle,Sole,F,7.75,38.67,4.99,399.31,-8.62,407.93,Cinetel #1 Incasso Italia 2013 (€51.9M)
-2013,IT,Frozen - Il regno di ghiaccio,Elsa,F,21.07,42.87,2.03,103.42,-5.91,109.33,Cinetel #1 Animazione Natalizia 2013
+2013,IT,Sole a catinelle,Sole,F,7.75,38.67,4.99,399.31,-7.4,406.71,Cinetel #1 Incasso Italia 2013 (€51.9M)
+2013,IT,Frozen - Il regno di ghiaccio,Elsa,F,21.07,42.87,2.03,103.42,-4.85,108.27,Cinetel #1 Animazione Natalizia 2013
 2013,IT,Frozen - Il regno di ghiaccio,Anna,F,1329.06,1392.69,1.05,4.79,-2.69,7.47,Cinetel #1 Animazione Natalizia 2013
-2023,IT,C'è ancora domani,Delia,F,120.82,198.7,1.64,64.46,-6.93,71.39,Cinetel #1 Film per Presenze 2023 (€36.9M)
-2023,IT,Oppenheimer,Robert,M,20.05,15.31,0.76,-23.6,-5.73,-17.87,Cinetel #3 Incasso Italia 2023 (€28.5M)
+2023,IT,C'è ancora domani,Delia,F,120.82,198.7,1.64,64.46,-6.9,71.36,Cinetel #1 Film per Presenze 2023 (€36.9M)
+2023,IT,Oppenheimer,Robert,M,20.05,15.31,0.76,-23.6,-4.96,-18.64,Cinetel #3 Incasso Italia 2023 (€28.5M)

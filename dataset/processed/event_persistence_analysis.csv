@@ -49,22 +49,22 @@ Cinema & TV,2021,US,Spider-Man: No Way Home,Peter,M,2023,102.3,2025,114.4,111.8,
 Cinema & TV,2022,US,Top Gun: Maverick,Pete,M,2023,3.16,2025,3.4,107.6,Adozione Strutturale (Persistente),-5.18
 Cinema & TV,2023,US,Barbie,Barbie,F,2024,3.15,2025,2.05,65.2,Decadimento Moderato,48.47
 Cinema & TV,2023,US,Oppenheimer,Robert,M,2024,220.91,2025,220.83,100.0,Adozione Strutturale (Persistente),-3.56
-Cinema & TV,2000,IT,Chiedimi se sono felice,Giacomo,M,2001,933.27,2006,781.58,83.7,Adozione Strutturale (Persistente),6.39
-Cinema & TV,2002,IT,Natale sul Nilo,Christian,M,2003,819.13,2008,1280.79,156.4,Adozione Strutturale (Persistente),8.97
+Cinema & TV,2000,IT,Chiedimi se sono felice,Giacomo,M,2001,933.27,2006,781.58,83.7,Adozione Strutturale (Persistente),1.57
+Cinema & TV,2002,IT,Natale sul Nilo,Christian,M,2003,819.13,2008,1280.79,156.4,Adozione Strutturale (Persistente),9.28
 Cinema & TV,2003,IT,Il paradiso all'improvviso,Leonardo,M,2005,1353.5,2010,1835.88,135.6,Adozione Strutturale (Persistente),15.61
-Cinema & TV,2004,IT,Shrek 2,Fiona,F,2006,12.69,2011,8.15,64.2,Decadimento Moderato,214.61
+Cinema & TV,2004,IT,Shrek 2,Fiona,F,2006,12.69,2011,8.15,64.2,Decadimento Moderato,215.41
 Cinema & TV,2005,IT,Manuale d'amore,Tommaso,M,2006,1652.54,2011,1386.66,83.9,Adozione Strutturale (Persistente),32.73
 Cinema & TV,2006,IT,Il codice da Vinci,Robert,M,2008,36.21,2013,27.74,76.6,Adozione Strutturale (Persistente),93.61
 Cinema & TV,2007,IT,Natale in crociera,Fabio,M,2008,488.88,2013,289.52,59.2,Decadimento Moderato,-16.15
-Cinema & TV,2007,IT,Coco Chanel (Miniserie TV),Chanel,F,2009,58.85,2014,75.8,128.8,Adozione Strutturale (Persistente),1821.46
-Cinema & TV,2008,IT,Madagascar 2,Alex,M,2009,346.77,2014,342.71,98.8,Adozione Strutturale (Persistente),1.84
-Cinema & TV,2008,IT,Twilight,Isabella,F,2010,236.86,2015,289.92,122.4,Adozione Strutturale (Persistente),31.71
-Cinema & TV,2009,IT,L'era glaciale 3,Diego,M,2010,1089.86,2015,1173.1,107.6,Adozione Strutturale (Persistente),51.83
+Cinema & TV,2007,IT,Coco Chanel (Miniserie TV),Chanel,F,2009,58.85,2014,75.8,128.8,Adozione Strutturale (Persistente),1820.83
+Cinema & TV,2008,IT,Madagascar 2,Alex,M,2009,346.77,2014,342.71,98.8,Adozione Strutturale (Persistente),2.42
+Cinema & TV,2008,IT,Twilight,Isabella,F,2010,236.86,2015,289.92,122.4,Adozione Strutturale (Persistente),34.6
+Cinema & TV,2009,IT,L'era glaciale 3,Diego,M,2010,1089.86,2015,1173.1,107.6,Adozione Strutturale (Persistente),50.64
 Cinema & TV,2010,IT,Benvenuti al Sud,Mattia,M,2012,2472.55,2017,2448.93,99.0,Adozione Strutturale (Persistente),17.64
 Cinema & TV,2010,IT,Alice in Wonderland,Alice,F,2011,1630.33,2016,1538.55,94.4,Adozione Strutturale (Persistente),0.81
 Cinema & TV,2012,IT,Benvenuti al Nord,Alberto,M,2013,360.24,2018,324.14,90.0,Adozione Strutturale (Persistente),-25.64
-Cinema & TV,2013,IT,Sole a catinelle,Sole,F,2015,39.03,2020,124.79,319.7,Adozione Strutturale (Persistente),407.93
-Cinema & TV,2013,IT,Frozen - Il regno di ghiaccio,Elsa,F,2015,55.75,2020,39.38,70.6,Adozione Strutturale (Persistente),109.33
+Cinema & TV,2013,IT,Sole a catinelle,Sole,F,2015,39.03,2020,124.79,319.7,Adozione Strutturale (Persistente),406.71
+Cinema & TV,2013,IT,Frozen - Il regno di ghiaccio,Elsa,F,2015,55.75,2020,39.38,70.6,Adozione Strutturale (Persistente),108.27
 Cinema & TV,2013,IT,Frozen - Il regno di ghiaccio,Anna,F,2015,1424.72,2020,1263.23,88.7,Adozione Strutturale (Persistente),7.47
 Musica & Pop,1999,US,Believe,Cher,F,2000,0.77,2024,0.37,48.0,Decadimento Moderato,96.96
 Musica & Pop,1999,US,Baby One More Time,Britney,F,2000,132.38,2005,38.8,29.3,Moda Passeggera (Fad Temporaneo),215.7
@@ -96,18 +96,18 @@ Musica & Pop,2021,US,Drivers License,Olivia,F,2022,1016.38,2025,842.67,82.9,Adoz
 Musica & Pop,2022,US,As It Was,Harry,M,2023,18.88,2025,19.26,102.0,Adozione Strutturale (Persistente),-10.83
 Musica & Pop,2001,IT,Luce (Tramonti a nord est),Elisa,F,2002,1462.55,2007,1413.56,96.7,Adozione Strutturale (Persistente),7.76
 Musica & Pop,2003,IT,Gocce di memoria,Giorgia,F,2005,1983.11,2010,2146.74,108.3,Adozione Strutturale (Persistente),-7.69
-Musica & Pop,2006,IT,Sei nell'anima,Gianna,F,2007,8.53,2012,7.49,87.9,Adozione Strutturale (Persistente),1.83
+Musica & Pop,2006,IT,Sei nell'anima,Gianna,F,2007,8.53,2012,7.49,87.9,Adozione Strutturale (Persistente),0.86
 Musica & Pop,2008,IT,Non ti scordar mai di me,Giusy,F,2010,95.57,2015,70.34,73.6,Adozione Strutturale (Persistente),-19.64
 Musica & Pop,2009,IT,Stupida,Alessandra,F,2010,624.38,2015,414.29,66.4,Decadimento Moderato,-19.07
 Musica & Pop,2010,IT,Oltre,Emma,F,2012,1960.57,2017,1600.37,81.6,Adozione Strutturale (Persistente),67.98
-Musica & Pop,2011,IT,Rolling in the Deep,Adele,F,2013,494.15,2018,694.31,140.5,Adozione Strutturale (Persistente),206.23
-Musica & Pop,2012,IT,La notte,Arisa,F,2013,4.13,2024,3.35,81.1,Adozione Strutturale (Persistente),40.38
+Musica & Pop,2011,IT,Rolling in the Deep,Adele,F,2013,494.15,2018,694.31,140.5,Adozione Strutturale (Persistente),210.47
+Musica & Pop,2012,IT,La notte,Arisa,F,2013,4.13,2024,3.35,81.1,Adozione Strutturale (Persistente),39.47
 Musica & Pop,2013,IT,L'essenziale,Marco,M,2014,1224.62,2019,899.78,73.5,Adozione Strutturale (Persistente),-11.53
-Musica & Pop,2017,IT,Tutta colpa mia,Elodie,F,2018,62.61,2023,92.29,147.4,Adozione Strutturale (Persistente),188.45
-Musica & Pop,2018,IT,Il mondo prima di te,Annalisa,F,2019,73.2,2024,0.56,0.8,Moda Passeggera (Fad Temporaneo),-6.82
-Musica & Pop,2020,IT,Musica e il resto scomparirà,Elettra,F,2021,110.4,2024,79.25,71.8,Adozione Strutturale (Persistente),25.97
-Musica & Pop,2021,IT,Zitti e buoni,Damiano,M,2022,485.03,2024,456.28,94.1,Adozione Strutturale (Persistente),79.38
-Musica & Pop,2021,IT,Grande Fratello VIP 6,Soleil,F,2023,256.78,2024,250.04,97.4,Adozione Strutturale (Persistente),408.43
+Musica & Pop,2017,IT,Tutta colpa mia,Elodie,F,2018,62.61,2023,92.29,147.4,Adozione Strutturale (Persistente),190.05
+Musica & Pop,2018,IT,Il mondo prima di te,Annalisa,F,2019,73.2,2024,65.3,89.2,Adozione Strutturale (Persistente),-6.07
+Musica & Pop,2020,IT,Musica e il resto scomparirà,Elettra,F,2021,110.4,2024,79.25,71.8,Adozione Strutturale (Persistente),24.56
+Musica & Pop,2021,IT,Zitti e buoni,Damiano,M,2022,485.03,2024,456.28,94.1,Adozione Strutturale (Persistente),78.35
+Musica & Pop,2021,IT,Grande Fratello VIP 6,Soleil,F,2023,256.78,2024,250.04,97.4,Adozione Strutturale (Persistente),403.96
 Sport,1999,US,NBA Finals Champions (Lakers),Kobe,M,2001,79.88,2006,22.82,28.6,Moda Passeggera (Fad Temporaneo),187.87
 Sport,2000,US,NBA Finals Champions (Lakers),Shaquille,M,2001,2.21,2006,0.88,39.6,Moda Passeggera (Fad Temporaneo),-49.22
 Sport,2001,US,MLB World Series (NY Yankees),Derek,M,2002,143.55,2007,137.51,95.8,Adozione Strutturale (Persistente),-15.86
@@ -127,17 +127,17 @@ Sport,2020,US,NBA Finals Champion (Lakers),Anthony,M,2021,388.23,2025,349.34,90.
 Sport,2021,US,NBA Finals Champion (Bucks),Giannis,M,2022,9.28,2025,5.68,61.2,Decadimento Moderato,38.43
 Sport,2023,US,NBA Finals Champion (Nuggets),Nikola,M,2024,6.27,2025,5.97,95.3,Adozione Strutturale (Persistente),-21.15
 Sport,2000,IT,Euro 2000 Italia Vice-Campione,Francesco,M,2002,3785.77,2007,3514.32,92.8,Adozione Strutturale (Persistente),14.76
-Sport,2001,IT,Scudetto AS Roma,Gabriel,M,2002,272.04,2007,368.29,135.4,Adozione Strutturale (Persistente),93.39
-Sport,2003,IT,Champions League AC Milan,Andriy,M,2004,4.57,2009,3.47,75.8,Adozione Strutturale (Persistente),119.08
-Sport,2006,IT,Mondiali 2006 Campioni del Mondo,Gennaro,M,2007,163.68,2012,139.02,84.9,Adozione Strutturale (Persistente),-3.74
-Sport,2006,IT,Mondiali 2006 Campioni del Mondo,Gianluigi,M,2007,31.48,2012,27.58,87.6,Adozione Strutturale (Persistente),-42.17
-Sport,2006,IT,Mondiali 2006 Campioni del Mondo,Fabio,M,2007,517.28,2012,299.66,57.9,Decadimento Moderato,-8.43
+Sport,2001,IT,Scudetto AS Roma,Gabriel,M,2002,272.04,2007,368.29,135.4,Adozione Strutturale (Persistente),90.19
+Sport,2003,IT,Champions League AC Milan,Andriy,M,2004,4.57,2009,3.47,75.8,Adozione Strutturale (Persistente),119.43
+Sport,2006,IT,Mondiali 2006 Campioni del Mondo,Gennaro,M,2007,163.68,2012,139.02,84.9,Adozione Strutturale (Persistente),-3.27
+Sport,2006,IT,Mondiali 2006 Campioni del Mondo,Gianluigi,M,2008,36.9,2013,23.44,63.5,Decadimento Moderato,-25.93
+Sport,2006,IT,Mondiali 2006 Campioni del Mondo,Fabio,M,2007,517.28,2012,299.66,57.9,Decadimento Moderato,-6.37
 Sport,2006,IT,Mondiali 2006 Campioni del Mondo,Alessandro,M,2007,3259.35,2012,2953.72,90.6,Adozione Strutturale (Persistente),2.32
 Sport,2007,IT,Champions League AC Milan,Filippo,M,2009,1202.24,2014,964.06,80.2,Adozione Strutturale (Persistente),-9.29
-Sport,2010,IT,Triplete Inter Champions League,Diego,M,2012,1062.22,2017,1260.68,118.7,Adozione Strutturale (Persistente),41.25
-Sport,2011,IT,Scudetto AC Milan,Thiago,M,2013,68.38,2018,83.79,122.5,Adozione Strutturale (Persistente),715.57
-Sport,2012,IT,Euro 2012 Italia Vice-Campione,Mario,M,2013,398.92,2018,357.66,89.7,Adozione Strutturale (Persistente),1.87
-Sport,2018,IT,Trasferimento Record Serie A,Cristiano,M,2019,144.82,2024,69.71,48.1,Decadimento Moderato,14.12
-Sport,2021,IT,Euro 2020 Campioni d'Europa,Nicolò,M,2023,147.67,2024,182.19,123.4,Adozione Strutturale (Persistente),-79.87
-Sport,2021,IT,Euro 2020 Campioni d'Europa,Federico,M,2022,1265.93,2024,1097.39,86.7,Adozione Strutturale (Persistente),-0.53
-Sport,2021,IT,Euro 2020 Campioni d'Europa,Ciro,M,2022,176.33,2024,179.55,101.8,Adozione Strutturale (Persistente),9.36
+Sport,2010,IT,Triplete Inter Champions League,Diego,M,2012,1062.22,2017,1260.68,118.7,Adozione Strutturale (Persistente),41.23
+Sport,2011,IT,Scudetto AC Milan,Thiago,M,2013,68.38,2018,83.79,122.5,Adozione Strutturale (Persistente),716.66
+Sport,2012,IT,Euro 2012 Italia Vice-Campione,Mario,M,2013,398.92,2018,357.66,89.7,Adozione Strutturale (Persistente),3.59
+Sport,2018,IT,Trasferimento Record Serie A,Cristiano,M,2019,144.82,2024,69.71,48.1,Decadimento Moderato,17.2
+Sport,2021,IT,Euro 2020 Campioni d'Europa,Nicolò,M,2022,1480.79,2024,1337.15,90.3,Adozione Strutturale (Persistente),7.97
+Sport,2021,IT,Euro 2020 Campioni d'Europa,Federico,M,2022,1265.93,2024,1097.39,86.7,Adozione Strutturale (Persistente),-1.61
+Sport,2021,IT,Euro 2020 Campioni d'Europa,Ciro,M,2022,176.33,2024,179.55,101.8,Adozione Strutturale (Persistente),5.95

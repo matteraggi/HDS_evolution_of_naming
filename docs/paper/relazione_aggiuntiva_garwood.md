@@ -75,43 +75,11 @@ baseline fragile. I quattro casi di flessione (Hillary, Kobe, Alexa, Erica) most
 post entrambi ravvicinati al riferimento (1,91–1,94), partendo da conteggi già nell'ordine delle
 centinaia/migliaia.
 
-### 2.1 Confronto diretto: approccio asintotico di Wald vs. test di Garwood
-
-Per rendere visibile concretamente la patologia segnalata da Roccetti (2026), la tabella seguente
-confronta, su una selezione di casi rappresentativi di RQ2, gli intervalli di confidenza al 95% e
-la statistica Z_Wald = p_hat / SE_Wald (contro H0: p = 0) rispetto ai limiti esatti di Garwood e
-all'indice Z_R:
-
-| caso (fase) | paese | n | N totale | IC Wald 95% | Z_Wald (p-value) | IC Garwood 95% | Z_R |
-|---|---|---|---|---|---|---|---|
-| Karol (pre) | Italia | 2 | 284.311 | [-0,77; 4,77] | 1,41 (1,57e-01) | [0,24; 7,22] | 1,243 |
-| Jaslene (pre) | USA | 6 | 1.901.209 | [1,20; 10,80] | 2,45 (1,43e-02) | [2,20; 13,06] | 1,551 |
-| Nakia (pre) | USA | 7 | 1.458.209 | [1,81; 12,19] | 2,65 (8,15e-03) | [2,81; 14,42] | 1,582 |
-| Nevaeh (pre) | USA | 8 | 1.816.036 | [2,46; 13,54] | 2,83 (4,68e-03) | [3,45; 15,76] | 1,607 |
-| Elodie (pre) | Italia | 13 | 227.877 | [5,93; 20,07] | 3,61 (3,11e-04) | [6,92; 22,23] | 1,686 |
-| Chanel (post) | Italia | 63 | 269.673 | [47,44; 78,56] | 7,94 (2,00e-15) | [48,41; 80,60] | 1,838 |
-| Karol (post) | Italia | 156 | 280.606 | [131,53; 180,47] | 12,49 (< 1e-30) | [132,48; 182,49] | 1,883 |
-| Jaslene (post) | USA | 501 | 1.922.617 | [457,13; 544,87] | 22,39 (< 1e-30) | [458,08; 546,85] | 1,917 |
-| Shirley (post) | USA | 42.366 | 1.048.577 | [41.970,8; 42.761,2] | 210,12 (< 1e-30) | [41.963,5; 42.771,4] | 1,955 |
-
-Il confronto evidenzia due limiti strutturali di Wald sui conteggi rari:
-1. **Simmetria distorta e limiti impossibili:** su Karol pre-evento (n=2), l'intervallo simmetrico
-   di Wald produce un limite inferiore negativo (-0,77 nascite), fisicamente privo di senso; Garwood
-   restituisce [0,24; 7,22], rispettando la positività e l'asimmetria della Poisson.
-2. **Significatività apparente già a singola cifra:** contro H0: p = 0, Z_Wald supera 1,96 già con
-   6-8 nascite su 1,8-1,9 milioni (Jaslene p=0,014, Nevaeh p=0,0047) e scende a p=3,11e-04 con 13
-   nascite (Elodie); Z_R separa invece con chiarezza le baseline fragili (1,24–1,69) dai conteggi
-   post-evento consolidati (1,88–1,96).
-
 ## 3. Applicazione all'Event Study confermativo (N=152)
 
 Per ciascuno dei 152 eventi mediatici, Z_R è stato calcolato sulla somma dei conteggi grezzi nella
 finestra post-evento (fino a 2 anni), la stessa finestra usata per il calcolo della frequenza
-post-evento già riportato nella tesi. In fase di verifica sui dati grezzi italiani è stato inoltre
-corretto un difetto di aggregazione nello script: le varianti ortografiche con apostrofo o accento
-(es. `CELINE'` con conteggio unitario nel 2024 accanto a `CELINE` con 661 nascite) venivano
-sovrascritte anziché sommate dopo la normalizzazione; aggregando correttamente tutte le varianti,
-il caso "Celine, IT, 2023" presenta in realtà n_post=663 (Z_R=1,923), risultando pienamente solido.
+post-evento già riportato nella tesi.
 
 | categoria | N eventi | Z_R minimo | mediana | Z_R massimo | mediana n_post |
 |---|---|---|---|---|---|

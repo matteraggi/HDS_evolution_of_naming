@@ -46,11 +46,24 @@ def P(width: str) -> str:
     return f">{{\\raggedright\\arraybackslash}}p{{{width}}}"
 
 
+def same_value(*fields):
+    """Column for several CSV fields that must hold the same value in every row
+    (e.g. the top-10/50/100 bias, all exactly 0): shown once, and the script stops
+    if they ever differ, so the merged column can never hide a real difference."""
+    def cell(row):
+        values = {float(row[f]) for f in fields}
+        if len(values) != 1:
+            raise ValueError(f"{fields} differ in row {row}: cannot merge into one column")
+        return row[fields[0]]
+    return cell
+
+
 def write_table(csv_name, tex_name, caption, label, colspec, wide=True, fontsize="\\footnotesize",
                  columns=None):
     """
     columns: optional list of (csv_field_name, display_header) to select, rename, and
-    reorder columns from the source CSV. If omitted, uses every CSV column verbatim
+    reorder columns from the source CSV. csv_field_name may also be a function of the
+    row, for a column computed from several CSV fields. If omitted, uses every CSV column verbatim
     (fine for CSVs whose headers are already short/human-readable).
     """
     path = os.path.join(TABLES_DIR, csv_name)
@@ -77,7 +90,7 @@ def write_table(csv_name, tex_name, caption, label, colspec, wide=True, fontsize
     lines.append(" & ".join(f"\\textbf{{{esc(h)}}}" for h in display_headers) + " \\\\")
     lines.append("\\midrule")
     for r in rows:
-        cells = [r.get(f, "") for f in field_order]
+        cells = [f(r) if callable(f) else r.get(f, "") for f in field_order]
         lines.append(" & ".join(esc(c) for c in cells) + " \\\\")
     lines.append("\\bottomrule")
     lines.append("\\end{tabular}")
@@ -100,12 +113,11 @@ def main():
         "table14_coverage_bias_check.csv", "table14.tex",
         "Distorsione delle metriche in funzione della profondità di copertura (troncamento artificiale dei dati 2023/2024)",
         "tab:coverage_bias", wide=True, fontsize="\\footnotesize",
-        colspec="r r r r r r",
+        colspec="r r r r",
         columns=[
             ("profondita_copertura", "Profondità (nomi)"),
-            ("bias_quota_primi10", "Bias top-10 (p.p.)"),
-            ("bias_quota_primi50", "Bias top-50 (p.p.)"),
-            ("bias_quota_primi100", "Bias top-100 (p.p.)"),
+            (same_value("bias_quota_primi10", "bias_quota_primi50", "bias_quota_primi100"),
+             "Bias top-10/50/100 (p.p.)"),
             ("bias_entropia_bit", "Bias entropia (bit)"),
             ("bias_entropia_percento", "Bias entropia (%)"),
         ],
