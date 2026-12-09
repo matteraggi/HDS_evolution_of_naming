@@ -26,9 +26,7 @@ matematica, usando i quantili esatti della distribuzione χ², Z_R(n) è una fun
 crescente di n che converge asintoticamente a 1,95996... *dal basso*, senza mai raggiungere
 esattamente la soglia 1,96 per alcun conteggio finito n (ad esempio: Z_R(23) = 1,756,
 Z_R(463) = 1,916, Z_R(10⁶) = 1,9590, Z_R(10⁸) = 1,9599). Questo comportamento deriva dall'asimmetria
-della distribuzione esatta di Poisson rispetto all'approssimazione normale simmetrica. Pertanto,
-un criterio binario "Z_R ≥ 1,96 sì/no" non verrebbe mai soddisfatto da nessun conteggio finito
-reale. Coerentemente con la descrizione datane dallo stesso autore ("a standardized descriptive index
+della distribuzione esatta di Poisson rispetto all'approssimazione normale simmetrica. Coerentemente con la descrizione datane dallo stesso autore ("a standardized descriptive index
 of structural distance"), utilizziamo quindi Z_R(n) come **indice continuo della distanza strutturale**
 di ciascuna stima dal proprio riferimento asintotico 1,96 (calcolato con quantili esatti tramite
 `scipy.stats.chi2.ppf`). Valori di Z_R più vicini a 1,96 indicano conteggi la cui stima è

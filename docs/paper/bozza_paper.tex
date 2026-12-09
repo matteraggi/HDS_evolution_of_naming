@@ -15,6 +15,11 @@
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\arraystretch}{1.15}
 \setlength{\parindent}{0pt} % nessun rientro a inizio paragrafo, come per gli a capo con \\
+% niente righe isolate: l'ultima riga di un paragrafo non finisce da sola in cima a una
+% colonna/pagina nuova (widow) e la prima non resta da sola in fondo (club)
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
 
 \begin{document}
 
@@ -662,6 +667,7 @@ recenti abbiano progressivamente attenuato questo vincolo (consentendo ad esempi
 Andrea alle femmine), la persistenza delle prassi anagrafiche e la sensibilità culturale tradizionale 
 hanno mantenuto l'onomastica italiana ancorata ad una rigorosa binarietà di genere.
 
+\newpage % in due colonne: inizia la sezione in una colonna nuova
 \section{Discussione Finale}
 \label{sec:discussione}
 
@@ -709,6 +715,7 @@ due fattori: nel tempo assottiglia il divario, più visibilmente per i nomi femm
 maschili, come mostrato dal test sulla serie differenza (Sezione~\ref{sec:risultati}). \\
 Nessuno di questi meccanismi è stato testato direttamente in questo lavoro: sono ipotesi di lettura coerenti con i risultati osservati, non conclusioni causali.
 
+\newpage % colonna nuova
 \section{Conclusioni}
 
 In questo studio è stata analizzata l'evoluzione dell'onomastica in prospettiva comparata, 
@@ -725,6 +732,7 @@ fronte di una sostanziale stabilità su valori marginali in Italia (RQ3). Nel co
 suggeriscono come le decisioni anagrafiche costituiscano un rilevante indicatore quantitativo per 
 misurare l'evoluzione dei valori culturali e l'impatto dei media nelle società contemporanee.
 
+\clearpage % repository e riferimenti su una pagina nuova
 \section*{Repository e riproducibilità}
 
 Codice, dati grezzi ed elaborati, figure e tabelle sono disponibili nel repository del progetto:

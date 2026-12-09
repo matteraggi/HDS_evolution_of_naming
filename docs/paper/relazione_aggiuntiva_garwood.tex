@@ -64,8 +64,7 @@ finito $n$ (ad esempio: $Z_R(23) = 1{,}756$, $Z_R(463) = 1{,}916$, $Z_R(10^6) = 
 $Z_R(10^8) = 1{,}9599$). Questo comportamento è una conseguenza diretta dell'asimmetria della
 distribuzione esatta di Poisson rispetto all'approssimazione normale simmetrica: il limite
 inferiore esatto di Garwood resta sempre più conservativo di quanto necessario affinché
-lo scarto raggiunga l'asintoto normale. Pertanto, un criterio binario ``$Z_R \ge 1{,}96$
-sì/no'' non verrebbe mai soddisfatto da nessun conteggio finito reale. Coerentemente con la
+lo scarto raggiunga l'asintoto normale. Coerentemente con la
 definizione datane dallo stesso autore (``a standardized descriptive index of structural
 distance''), utilizziamo quindi $Z_R(n)$ come \emph{indice continuo della distanza strutturale}
 di ciascuna stima dal proprio riferimento asintotico $1{,}96$ (calcolato con quantili esatti
@@ -131,11 +130,15 @@ Per ciascuno dei 152 eventi mediatici, $Z_R$ è stato calcolato sulla somma dei 
 grezzi nella finestra post-evento (fino a 2 anni), la stessa finestra usata per il calcolo
 della frequenza post-evento già riportato nella tesi (Tabella \ref{tab:eventstudy}).
 
+% Tabelle II e III affiancate in un unico float a piena larghezza
 \begin{table*}[t]
 \centering
 \footnotesize
+\begin{minipage}[t]{0.485\textwidth}
+\centering
 \caption{Distanza strutturale $Z_R$ (post-evento) per categoria, Event Study $N=152$}
 \label{tab:eventstudy}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{l r r r r r}
 \toprule
 \textbf{categoria} & \textbf{$N$} & \textbf{$Z_R$ min} & \textbf{mediana} & \textbf{$Z_R$ max} & \textbf{med. $n_{post}$} \\
@@ -146,18 +149,13 @@ Sport                   & 35  & 1,375 & 1,935 & 1,953 & 1.440 \\
 \midrule
 \textbf{Totale}         & \textbf{152} & \textbf{1,375} & \textbf{1,933} & \textbf{1,956} & \textbf{1.330} \\
 \bottomrule
-\end{tabular}
-\end{table*}
-
-Le otto storie strutturalmente più distanti dal riferimento asintotico ($Z_R$ più basso,
-quelle il cui impatto netto DiD in Tabella 18 poggia sul conteggio grezzo post-evento più
-esiguo) sono riportate in Tabella \ref{tab:eventstudy_fragili}.
-
-\begin{table*}[t]
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
 \centering
-\footnotesize
 \caption{Le otto storie con $Z_R$ (post-evento) più distante dal riferimento asintotico}
 \label{tab:eventstudy_fragili}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{l l l r r r}
 \toprule
 \textbf{nome} & \textbf{categoria} & \textbf{paese} & \textbf{$n_{pre}$} & \textbf{$n_{post}$} & \textbf{$Z_R$} \\
@@ -171,8 +169,14 @@ Cher    & Musica \& Pop Culture & US & 20  & 14 & 1,696 \\
 Woody   & Cinema \& Serie TV    & US & 17  & 18 & 1,728 \\
 Arisa   & Musica \& Pop Culture & IT & 17  & 19 & 1,735 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
+\end{minipage}
 \end{table*}
+
+Le otto storie strutturalmente più distanti dal riferimento asintotico ($Z_R$ più basso,
+quelle il cui impatto netto DiD in Tabella 18 poggia sul conteggio grezzo post-evento più
+esiguo) sono riportate in Tabella \ref{tab:eventstudy_fragili}.
+
 
 \textbf{Lettura.} La stragrande maggioranza dei 152 eventi (mediana $Z_R = 1{,}93$ in tutte e
 tre le categorie) poggia su conteggi post-evento vicini al riferimento asintotico, cioè
@@ -197,6 +201,20 @@ riferimento. Questo rafforza, con una misura indipendente dal denominatore del d
 limite già dichiarato nella tesi (il rischio di survivorship bias sui casi a bassa
 numerosità), individuando puntualmente i candidati più esposti a quel rischio.
 
+\begin{thebibliography}{1}
+
+\bibitem{roccetti2026}
+M.~Roccetti, ``An AI for diseases or a sick AI? The epistemological pathology of big data
+overload and the loss of statistical significance,'' \emph{Frontiers in Artificial
+Intelligence}, vol.~9, p.~1961525, 2026, doi: 10.3389/frai.2026.1961525 (Author's Proof).
+
+\bibitem{garwood1936}
+F.~Garwood, ``Fiducial limits for the Poisson distribution,'' \emph{Biometrika}, vol.~28,
+pp.~437--442, 1936, doi: 10.1093/biomet/28.3-4.437.
+
+\end{thebibliography}
+
+\clearpage % Contributi da soli sull'ultima pagina
 \section*{Contributi}
 
 \begin{itemize}
@@ -210,18 +228,5 @@ numerosità), individuando puntualmente i candidati più esposti a quel rischio.
   descritta in questa relazione (Sezioni I--IV) con relativa validazione numerica indipendente,
   e la parte restante della stesura del testo della tesi.
 \end{itemize}
-
-\begin{thebibliography}{1}
-
-\bibitem{roccetti2026}
-M.~Roccetti, ``An AI for diseases or a sick AI? The epistemological pathology of big data
-overload and the loss of statistical significance,'' \emph{Frontiers in Artificial
-Intelligence}, vol.~9, p.~1961525, 2026, doi: 10.3389/frai.2026.1961525 (Author's Proof).
-
-\bibitem{garwood1936}
-F.~Garwood, ``Fiducial limits for the Poisson distribution,'' \emph{Biometrika}, vol.~28,
-pp.~437--442, 1936, doi: 10.1093/biomet/28.3-4.437.
-
-\end{thebibliography}
 
 \end{document}
